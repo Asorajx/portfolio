@@ -288,13 +288,14 @@
    Desk Scroll Steps
    ========================= */
 
-/* The hero scrolls in steps, so it is always clear where to stop. One scroll tips the desk up and brings it into focus. The next scroll moves on to the cabinet. Scrolling back up reverses each step. */
+/* The hero scrolls in steps, so it is always clear where to stop. One scroll tips the desk up and brings it into focus. The next scroll moves on to the cabinet. Scrolling back up reverses each step. Touch screens get the same steps from CSS scroll snapping instead. */
 ;(function setupDeskSteps() {
   const track = document.querySelector('.hero-track')
   const hero = document.getElementById('home')
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const touchScreen = window.matchMedia('(pointer: coarse)')
   const moveTime = 800
-  const stepKeys = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' ']
+  const stepKeys = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ']
   let locked = false
   let settling = false
   let userScrolling = false
@@ -335,7 +336,6 @@
   }
 
   window.addEventListener('wheel', handleInput, { passive: false })
-  window.addEventListener('touchmove', handleInput, { passive: false })
   window.addEventListener('keydown', event => {
     if (!stepKeys.includes(event.key) || event.target.closest('input, textarea, select, button')) return
     handleInput(event)
@@ -347,7 +347,7 @@
     const next = track.offsetHeight
 
     /* Only the user's own scrolling steps, not links or badge clicks that scroll the page. */
-    if (!reducedMotion.matches && userScrolling && !locked && stop > 0 && y !== lastY) {
+    if (!reducedMotion.matches && !touchScreen.matches && userScrolling && !locked && stop > 0 && y !== lastY) {
       const down = y > lastY
 
       if (y > 2 && y < stop - 2) moveTo(down ? stop : 0)

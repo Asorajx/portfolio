@@ -1328,6 +1328,7 @@ html.drawer-locked { overflow: hidden; padding-right: var(--scrollbar-gap, 0); }
 :root {
   --hero-h: max(100vh, 440px);
   --desk-far: #dfe7f2;
+  --desk-scroll: 70vh;
 }
 
 [data-theme="dark"] { --desk-far: #1b2230; }
@@ -1337,7 +1338,7 @@ html.drawer-locked { overflow: hidden; padding-right: var(--scrollbar-gap, 0); }
 }
 
 .hero-track {
-  height: calc(var(--hero-h) + 70vh);
+  height: calc(var(--hero-h) + var(--desk-scroll));
 }
 
 .hero-desk {
@@ -1353,6 +1354,39 @@ html.drawer-locked { overflow: hidden; padding-right: var(--scrollbar-gap, 0); }
   z-index: 3;
   /* The text lifts a little so the growing desk never touches it. */
   translate: 0 calc(var(--hero-scroll, 0) * max(-56px, -6vh));
+}
+
+/* On touch screens each swipe settles on the top, the raised desk or the projects. From the projects down, scrolling is free. */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+
+  /* Snapping waits for the footer, so a page still loading cannot jump down to the projects. */
+  html:has(.site-footer) { scroll-snap-type: y mandatory; }
+
+  body,
+  .hero-track { position: relative; }
+
+  /* Invisible stops. The last one stretches to the end of the page, so nothing inside it pulls back. */
+  .hero-track::before,
+  .hero-track::after,
+  body::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .hero-track::before { top: 0; }
+  .hero-track::after { top: var(--desk-scroll); }
+
+  body::after {
+    top: calc(var(--hero-h) + var(--desk-scroll));
+    bottom: 0;
+    height: auto;
+  }
 }
 
 /* =========================
