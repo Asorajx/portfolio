@@ -747,3 +747,139 @@ html[data-embed] .embed-bar {
 @media (max-width: 840px) {
   html[data-embed] .project-detail { padding-top: 76px; }
 }
+
+
+/* =========================
+   Project Wheel
+   ========================= */
+
+/* The half wheel is two thirds of the page wide, held back on very short screens. */
+.project-wheel {
+  --size: max(260px, min(66.667vw, 120vh));
+  --item: clamp(34px, calc(var(--size) * .09), 64px);
+  --hub: clamp(44px, calc(var(--size) * .09), 56px);
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  z-index: 20;
+  width: var(--size);
+  height: calc(var(--size) / 2);
+  translate: -50% 0;
+  pointer-events: none;
+  view-transition-name: project-wheel;
+}
+
+.project-wheel-toggle {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: calc(var(--hub) * 2);
+  height: var(--hub);
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: var(--hub) var(--hub) 0 0;
+  background: var(--paper);
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, .22);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  translate: -50% 0;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.project-wheel-ring {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: calc(var(--size) / 2) calc(var(--size) / 2) 0 0;
+  background:
+    conic-gradient(from -18deg at 50% 100%, color-mix(in srgb, var(--accent) 34%, transparent) 36deg, transparent 0),
+    var(--paper);
+  box-shadow: 0 -10px 34px rgba(0, 0, 0, .25);
+  touch-action: none;
+  user-select: none;
+  visibility: hidden;
+  opacity: 0;
+  scale: .3;
+  transform-origin: 50% 100%;
+  transition: scale 320ms cubic-bezier(.22, 1, .36, 1), opacity 200ms ease, visibility 0s 320ms;
+}
+
+.is-open .project-wheel-ring {
+  visibility: visible;
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.project-wheel-item {
+  --angle: 0deg;
+  --grow: 0;
+  position: absolute;
+  bottom: calc(var(--item) / -2);
+  left: calc(50% - var(--item) / 2);
+  display: grid;
+  place-items: center;
+  width: var(--item);
+  height: var(--item);
+  border-radius: 24%;
+  background: color-mix(in srgb, var(--ink) 8%, var(--paper));
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  transform: rotate(var(--angle)) translateY(calc(var(--item) - var(--size) / 2)) rotate(calc(-1 * var(--angle))) scale(calc(1 + var(--grow) * .55));
+}
+
+.project-wheel img {
+  width: 100%;
+  height: 100%;
+  border-radius: 24%;
+  object-fit: contain;
+}
+
+.project-wheel-toggle img {
+  width: calc(var(--hub) - 18px);
+  height: calc(var(--hub) - 18px);
+}
+
+.project-wheel-name {
+  position: absolute;
+  bottom: calc(var(--hub) + 6px);
+  left: 50%;
+  color: var(--ink);
+  font-size: clamp(13px, calc(var(--size) * .026), 18px);
+  font-weight: 700;
+  white-space: nowrap;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+/* The page behind morphs from one project to the next, and stays usable meanwhile. */
+::view-transition { pointer-events: none; }
+
+::view-transition-old(root) { animation: 220ms ease both project-leave; }
+::view-transition-new(root) { animation: 320ms ease both project-arrive; }
+
+@keyframes project-leave {
+  to { opacity: 0; filter: blur(8px); transform: scale(.97); }
+}
+
+@keyframes project-arrive {
+  from { opacity: 0; filter: blur(8px); transform: scale(1.03); }
+}
+
+/* Room below the page, so the wheel never covers the last buttons. */
+html:not([data-embed]) body { padding-bottom: 76px; }
+html[data-embed] .project-detail { padding-bottom: 128px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .project-wheel-ring { transition: none; }
+}

@@ -251,6 +251,282 @@ const projectDetails = window.portfolioProjects
 
 
 /* =========================
+   Project Wheel
+   ========================= */
+
+/* A half wheel of project badges at the bottom of the page. Turning it changes the page to the project at the top. */
+;(function setupProjectWheel() {
+  const count = projectDetails.length
+
+  if (!document.getElementById('projectContent') || count < 2) return
+
+  const hover = window.matchMedia('(hover: hover) and (pointer: fine)')
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const step = 36
+  const wheel = document.createElement('nav')
+  const ring = document.createElement('div')
+  const toggle = document.createElement('button')
+  const label = document.createElement('span')
+
+  /* Positions count in badges. The target is where the wheel is heading, and shown is where it is drawn. */
+  let target = 0
+  let shown = 0
+  let pointer = null
+  let drag = null
+  let dragged = false
+  let frame = 0
+  let settle = 0
+  let change = 0
+
+  wheel.className = 'project-wheel'
+  wheel.setAttribute('aria-label', 'Switch project')
+  ring.className = 'project-wheel-ring'
+  toggle.className = 'project-wheel-toggle'
+  toggle.type = 'button'
+  toggle.setAttribute('aria-label', 'Switch project')
+  toggle.setAttribute('aria-expanded', 'false')
+  label.className = 'project-wheel-name'
+  label.setAttribute('aria-hidden', 'true')
+
+  const isOpen = () => wheel.classList.contains('is-open')
+  const wrap = index => ((index % count) + count) % count
+  const nameOf = project => project.shortTitle || project.title
+
+  /* The shortest way round from a position, in badges. */
+  const offset = (index, from) => wrap(index - from + count / 2) - count / 2
+
+  function currentIndex() {
+    const id = window.location.hash.slice(1)
+
+    return Math.max(0, projectDetails.findIndex(project => project.id === id))
+  }
+
+  /* A project without a badge shows its first letter. */
+  function badge(project) {
+    const image = document.createElement('img')
+
+    image.src = `assets/badges/${project.id}.png`
+    image.alt = ''
+    image.draggable = false
+    image.addEventListener('error', () => image.replaceWith(nameOf(project)[0]))
+    return image
+  }
+
+  const items = projectDetails.map((project, index) => {
+    const item = document.createElement('a')
+
+    item.className = 'project-wheel-item'
+    item.href = `#${project.id}`
+    item.draggable = false
+    item.setAttribute('aria-label', nameOf(project))
+    item.append(badge(project))
+    item.addEventListener('focus', () => { if (item.matches(':focus-visible')) turnTo(target + offset(index, target)) })
+
+    item.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      if (dragged) return
+      turnTo(target + offset(index, target))
+      setOpen(false)
+    })
+
+    ring.append(item)
+    return item
+  })
+
+  /* Badges grow near the top of the wheel and near the pointer. */
+  function render() {
+    const box = ring.getBoundingClientRect()
+    const radius = box.width / 2 - items[0].offsetWidth
+
+    items.forEach((item, index) => {
+      const away = offset(index, shown)
+      const angle = away * step
+      const radians = angle * Math.PI / 180
+      let near = Math.max(0, 1 - Math.abs(away) / 1.5)
+
+      if (pointer && !motion.matches) {
+        const x = box.left + box.width / 2 + Math.sin(radians) * radius
+        const y = box.bottom - Math.cos(radians) * radius
+
+        near = Math.max(near, 1 - Math.hypot(pointer.x - x, pointer.y - y) / 120)
+      }
+
+      const visible = Math.min(1, Math.max(0, (100 - Math.abs(angle)) / 20))
+
+      item.style.setProperty('--angle', `${angle}deg`)
+      item.style.setProperty('--grow', near.toFixed(3))
+      item.style.opacity = visible
+      item.style.pointerEvents = visible ? '' : 'none'
+    })
+
+    label.textContent = nameOf(projectDetails[wrap(Math.round(shown))])
+  }
+
+  function tick() {
+    shown = motion.matches || Math.abs(target - shown) < .002 ? target : shown + (target - shown) * .2
+    render()
+    frame = shown === target ? 0 : requestAnimationFrame(tick)
+  }
+
+  function redraw() {
+    if (!frame) frame = requestAnimationFrame(tick)
+  }
+
+  /* The page morphs into a project. The address is replaced, so Back still leaves in one step. */
+  function show(index) {
+    const hash = `#${projectDetails[index].id}`
+
+    function swap() {
+      if (index === currentIndex()) return
+
+      return new Promise(resolve => {
+        window.addEventListener('hashchange', resolve, { once: true })
+        window.location.replace(hash)
+        window.scrollTo({ top: 0, behavior: 'instant' })
+      })
+    }
+
+    if (index === currentIndex()) return
+    /* A skipped morph still changes the page, so its rejection is ignored. */
+    if (document.startViewTransition && !motion.matches) document.startViewTransition(swap).ready.catch(() => {})
+    else swap()
+  }
+
+  /* The page waits for a short pause, so a fast spin does not load every project it passes. */
+  function turnTo(position) {
+    target = position
+    redraw()
+    clearTimeout(change)
+    change = setTimeout(() => show(wrap(Math.round(target))), 180)
+  }
+
+  function showToggle() {
+    toggle.replaceChildren(isOpen() ? '✕' : badge(projectDetails[currentIndex()]))
+  }
+
+  function setOpen(open) {
+    wheel.classList.toggle('is-open', open)
+    toggle.setAttribute('aria-expanded', String(open))
+    pointer = null
+    showToggle()
+    redraw()
+  }
+
+  function markCurrent() {
+    const current = currentIndex()
+
+    items.forEach((item, index) => {
+      if (index === current) item.setAttribute('aria-current', 'page')
+      else item.removeAttribute('aria-current')
+    })
+
+    /* Follows changes made elsewhere, but not while the wheel is still being turned. */
+    if (!drag && wrap(Math.round(target)) !== current && !isOpen()) {
+      target += offset(current, target)
+      redraw()
+    }
+
+    showToggle()
+  }
+
+  toggle.addEventListener('click', () => setOpen(!isOpen()))
+
+  /* While the wheel is open, scrolling turns it. Caught early, so the page and the cabinet stay still. */
+  document.addEventListener('wheel', event => {
+    if (!isOpen()) return
+    event.preventDefault()
+    event.stopPropagation()
+
+    const delta = (event.deltaX + event.deltaY) * (event.deltaMode === 1 ? 33 : 1)
+
+    turnTo(target + Math.max(-1, Math.min(1, delta / 100)))
+    clearTimeout(settle)
+    settle = setTimeout(() => turnTo(Math.round(target)), 160)
+  }, { capture: true, passive: false })
+
+  /* Touches on the wheel are kept from the cabinet, which closes on a downward drag. */
+  ;['touchstart', 'touchmove'].forEach(type => {
+    wheel.addEventListener(type, event => event.stopPropagation(), { passive: true })
+  })
+
+  ring.addEventListener('pointerdown', event => {
+    if (event.button) return
+    drag = { x: event.clientX, from: target }
+    dragged = false
+  })
+
+  ring.addEventListener('pointermove', event => {
+    pointer = hover.matches ? { x: event.clientX, y: event.clientY } : null
+
+    if (drag) {
+      const distance = event.clientX - drag.x
+
+      if (!dragged && Math.abs(distance) > 6) {
+        dragged = true
+        ring.setPointerCapture(event.pointerId)
+      }
+
+      if (dragged) {
+        const radius = ring.offsetWidth / 2 - items[0].offsetWidth
+
+        turnTo(drag.from - distance / (radius * step * Math.PI / 180))
+        shown = target
+      }
+    }
+
+    redraw()
+  })
+
+  function endDrag() {
+    if (drag && dragged) turnTo(Math.round(target))
+    drag = null
+
+    /* Cleared after the click that ends a drag has passed. */
+    setTimeout(() => { dragged = false })
+  }
+
+  ring.addEventListener('pointerup', endDrag)
+  ring.addEventListener('pointercancel', endDrag)
+  ring.addEventListener('pointerleave', () => {
+    pointer = null
+    if (!dragged) drag = null
+    redraw()
+  })
+
+  wheel.addEventListener('keydown', event => {
+    const turn = { ArrowLeft: -1, ArrowRight: 1 }[event.key]
+
+    if (!turn || !isOpen()) return
+    event.preventDefault()
+    turnTo(Math.round(target) + turn)
+  })
+
+  document.addEventListener('pointerdown', event => {
+    if (isOpen() && !wheel.contains(event.target)) setOpen(false)
+  })
+
+  /* Caught early, so Escape closes the wheel before it puts the project away. */
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !isOpen()) return
+    event.stopPropagation()
+    setOpen(false)
+    toggle.focus()
+  }, true)
+
+  window.addEventListener('hashchange', markCurrent)
+  window.addEventListener('resize', redraw)
+
+  ring.append(label)
+  wheel.append(toggle, ring)
+  document.querySelector('main').append(wheel)
+  target = shown = currentIndex()
+  markCurrent()
+  render()
+})()
+
+
+/* =========================
    Opened From the Cabinet
    ========================= */
 

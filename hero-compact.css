@@ -1,0 +1,105 @@
+/* =========================
+   Compact Hero
+   ========================= */
+
+/* The name, tagline and description sit together on the left. The lantern floats beside them and takes no extra height. */
+.hero-desk .hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, max-content) auto;
+  justify-content: start;
+  align-items: start;
+  gap: 0;
+}
+
+.hero-aside { display: contents; }
+.hero-desk .hero-copy { grid-column: 1; grid-row: 1; }
+
+.hero-brief {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  max-width: 46ch;
+  margin: clamp(12px, 2vh, 20px) 0 0;
+  padding: 0;
+  border: 0;
+  font-size: clamp(15px, 2.2vh, 18px);
+}
+
+.hero-desk .hero-lantern {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0 0 0 clamp(24px, 5vw, 80px);
+}
+
+/* On desktop the lantern sits in the empty space on the right. */
+@media (min-width: 841px) {
+  .hero-desk .hero-grid { grid-template-columns: minmax(0, 1fr) auto; }
+  .hero-desk .hero-lantern { margin: 0 clamp(16px, 4vw, 56px) 0 0; justify-self: end; }
+}
+
+/* Short desktop windows keep hiding the description. Phones and tablets show it unless the screen is very short. */
+@media (max-width: 840px) and (min-height: 501px) {
+  .hero-brief { display: block; }
+}
+
+@media (max-width: 840px) {
+  .hero-desk { padding-top: calc(86px + var(--hero-drop, 0px)); }
+}
+
+
+/* =========================
+   Compact Hero Phones
+   ========================= */
+
+@media (max-width: 600px) {
+  .hero-desk .hero-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .hero-brief {
+    max-width: none;
+    font-size: clamp(15px, 4vw, 17px);
+  }
+
+  /* The lantern hangs at the top right, beside the name. */
+  .hero-desk .hero-lantern {
+    --lantern-size: clamp(80px, 24vw, 108px);
+    position: absolute;
+    top: -10px;
+    right: 0;
+    margin: 0;
+  }
+
+  /* Both tagline lines stay on their own row, so no phrase can change the height. */
+  .hero-tagline__line { display: block; }
+}
+
+
+/* =========================
+   Compact Navbar
+   ========================= */
+
+/* On phones the logo, links and theme switch share one row. */
+@media (max-width: 680px) {
+  .hero-desk { padding-top: calc(72px + var(--hero-drop, 0px)); }
+
+  .nav-wrapper { min-height: 56px; flex-wrap: nowrap; gap: 0 14px; padding: 0; }
+  .nav-links { order: 0; width: auto; gap: 14px; border-top: 0; }
+  .nav-links a { flex: none; min-height: 44px; }
+  .nav-links::after { bottom: 4px; }
+}
+
+@media (max-width: 520px) {
+  .logo span:not(.logo-mark) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav-wrapper { gap: 0 10px; }
+  .nav-links { gap: 11px; }
+  .theme-switch { --toggle-size: 12px; }
+}

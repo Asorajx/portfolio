@@ -287,7 +287,7 @@
     busy = true
     closeQueued = false
     origin = origin || drawer
-    expanded = { id, drawer, view, origin }
+    expanded = { id, drawer, view, frame, origin }
     clearTimeout(closeTimer)
     if (origin === drawer) {
       if (openDrawer !== drawer) open(drawer)
@@ -331,7 +331,7 @@
   async function collapse() {
     if (!expanded || busy) return
 
-    const { drawer, view, frame, origin } = expanded
+    const { id, drawer, view, frame, origin } = expanded
 
     busy = true
     drawer.classList.remove('is-expanded')
@@ -347,7 +347,13 @@
 
     view.hidden = true
     if (window.location.hash.startsWith('#cabinet/')) history.replaceState(null, '', '#cabinet')
-    try { frame.contentWindow.scrollTo(0, 0) } catch {}
+    /* The frame goes back to its own drawer's project, in case the wheel moved it to another. */
+    try {
+      const { location } = frame.contentWindow
+
+      location.replace(new URL(`#${id}`, location.href))
+      frame.contentWindow.scrollTo(0, 0)
+    } catch {}
     setPage(false)
     expanded = null
     busy = false

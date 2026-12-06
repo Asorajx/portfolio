@@ -1,0 +1,767 @@
+/* =========================
+   Counter Materials
+   ========================= */
+
+/* Day Light */
+.desk {
+  --sky-ink: #14171a;
+  --lacquer-image: url("assets/counter/lacquer-day.webp");
+  --resin-image: url("assets/counter/resin-day.webp");
+  --sky-image: url("assets/counter/reflect-day.webp");
+  --light: linear-gradient(180deg, rgba(255, 240, 232, .05), transparent 30%, rgba(34, 18, 48, .07));
+  --lamp: rgba(255, 208, 150, .17);
+  --lamp-water: rgba(255, 224, 172, .65);
+  --glide-lacquer: rgba(255, 232, 232, .13);
+  --glide-resin: rgba(255, 250, 238, .5);
+  --lip: linear-gradient(180deg, #d3b3c1 0 1px, #694459 1px, #4b2e41 9px, #bb9a72 9px 10px, #3b2433 10px, #2c1b27);
+  --rim-light: rgba(255, 240, 236, .42);
+  --title: #fdf4e6;
+  --sub: #fffaf3;
+  --hint: #28142c;
+  --hint-wash: rgba(242, 238, 234, .6);
+  --focus: #fdf4e6;
+  --step-back: rgba(48, 24, 48, .2);
+  --lift-glow: rgba(255, 236, 214, .28);
+  --ripple: rgba(255, 255, 255, .95);
+  --herb-power: 1;
+  --herb-blend: multiply;
+  --herb-filter: saturate(.7);
+  --flower-power: .6;
+  --flower-blend: multiply;
+  --flower-filter: saturate(.85);
+  --sky-opacity: .14;
+  --photo-opacity: .64;
+  --photo-blend: normal;
+  --lacquer-sky: .22;
+  --sheen: .3;
+  --record: #fbf9f3;
+  --edge-shadow: rgba(52, 28, 44, .28);
+  --mirror-resin: .3;
+  --mirror-lacquer: .22;
+  --glass-sky: .15;
+}
+
+/* Night Light */
+[data-theme="dark"] .desk {
+  --sky-ink: #f0efea;
+  --lacquer-image: url("assets/counter/lacquer-night.webp");
+  --resin-image: url("assets/counter/resin-night.webp");
+  --sky-image: url("assets/counter/reflect-night.webp");
+  --light:
+    radial-gradient(50% 30% at 18% 0%, rgba(150, 168, 236, .08), transparent 72%),
+    linear-gradient(180deg, transparent 26%, rgba(8, 4, 16, .3) 72%);
+  --lamp: rgba(255, 170, 104, .15);
+  --lamp-water: rgba(255, 180, 98, .55);
+  --glide-lacquer: rgba(255, 208, 196, .1);
+  --glide-resin: rgba(214, 214, 255, .22);
+  --lip: linear-gradient(180deg, #8d6a80 0 1px, #38223b 1px, #251729 9px, #8a6c4e 9px 10px, #19111d 10px, #0f0a12);
+  --rim-light: rgba(255, 214, 180, .26);
+  --title: #f7eee2;
+  --sub: #eadde0;
+  --hint: #f3ece2;
+  --hint-wash: rgba(8, 9, 26, .55);
+  --focus: #f4ead6;
+  --step-back: rgba(5, 4, 10, .38);
+  --lift-glow: rgba(255, 210, 160, .18);
+  --ripple: rgba(222, 232, 255, .95);
+  --herb-power: .55;
+  --herb-blend: screen;
+  --herb-filter: saturate(.45) brightness(.95);
+  --flower-power: 1.15;
+  --flower-blend: screen;
+  --flower-filter: saturate(.9) brightness(1.05);
+  --sky-opacity: .22;
+  --photo-opacity: .55;
+  --photo-blend: screen;
+  --lacquer-sky: .22;
+  --sheen: .38;
+  --record: #1c1d1f;
+  --edge-shadow: rgba(0, 0, 0, .6);
+  --mirror-resin: .33;
+  --mirror-lacquer: .28;
+  --glass-sky: .23;
+}
+
+
+/* =========================
+   Counter Geometry
+   ========================= */
+
+/* A single tilted coordinate space: the worktop is z=0, the furniture rises above it. */
+@media (min-width: 841px) { .hero-desk { padding-top: calc(clamp(90px, 15vh, 124px) + var(--hero-drop, 0px)); } }
+.desk {
+  --zoom: .83;
+  --reflect: 1;
+  --badge-target: 68px;
+  --badge-size: var(--badge-target);
+  --rail: 0px;
+  --rear-depth: 75px;
+  --mirror-lean: -60deg;
+  --mirror-foot-depth: 38px;
+  --shelf-h: 15px;
+  --base-h: 23px;
+  --gold: #bea179;
+  --cap: linear-gradient(100deg, #866075, #674052 40%, #765064 79%, #4d2e42);
+  --face: linear-gradient(180deg, #694356, #4a2a3f);
+  --mirror-ink: #f8f0e3;
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  height: 44%;
+  perspective: max(1450px, 160vw);
+  perspective-origin: 50% 0;
+}
+[data-theme="dark"] .desk {
+  --gold: #ae916b;
+  --cap: linear-gradient(100deg, #634155, #3d263a 40%, #4a2c40 79%, #2f1c2c);
+  --face: linear-gradient(180deg, #44293c, #281a2a);
+}
+.desk-plane {
+  /* A distant, gentle view. */
+  --tilt: 40deg;
+  position: absolute;
+  top: 0;
+  left: 9%;
+  right: 9%;
+  height: clamp(240px, 41vh, 390px);
+  transform: rotateX(var(--tilt)) scale(var(--zoom));
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+}
+.desk-surface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--lacquer-image) center / cover;
+  box-shadow: inset 0 0 24px #140d1b55, 0 12px 36px #12101b50;
+  /* Lets taps and hovers reach the badges standing on the surface. */
+  pointer-events: none;
+}
+.desk-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/counter/shoreline-gold.webp") var(--tex-x) 0 / var(--tex-w) var(--tex-h) no-repeat;
+  pointer-events: none;
+}
+.counter-shell {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.counter-shell > div {
+  position: absolute;
+  background: var(--face);
+  box-shadow: inset 0 1px 0 #e9cbb23b;
+}
+.counter-shell .counter-shelf {
+  left: 7%; right: 7%; top: 0;
+  height: var(--rear-depth);
+  transform: translateZ(var(--shelf-h));
+}
+.counter-shelf-edge {
+  left: 7%; right: 7%; top: var(--rear-depth);
+  height: 7px;
+  transform-origin: 50% 0;
+  transform: translateZ(var(--shelf-h)) rotateX(-90deg);
+  border-top: 1px solid var(--gold);
+}
+.counter-front {
+  left: 0; right: 0; top: 100%;
+  height: var(--base-h);
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+}
+.counter-support {
+  display: none;
+  top: var(--rear-depth);
+  width: 10px;
+  height: var(--shelf-h);
+  transform-origin: 50% 0;
+  transform: translateZ(var(--shelf-h)) rotateX(-90deg);
+}
+.counter-support-left { left: 13%; }
+.counter-support-right { right: 13%; }
+
+
+/* =========================
+   Optical Mirror
+   ========================= */
+
+.counter-mirror {
+  --mirror-h: 140px;
+  position: absolute;
+  left: 26%;
+  right: 26%;
+  top: calc(var(--rear-depth) + var(--mirror-foot-depth) + 2px - var(--mirror-h));
+  height: var(--mirror-h);
+  padding: 5px;
+  transform-origin: 50% 100%;
+  transform: translateZ(calc(var(--shelf-h) + 2px)) rotateX(var(--mirror-lean));
+  background: linear-gradient(135deg, #dfc8a2, #82694d 22%, #d7c19b 50%, #887052 80%, #c6ae84);
+  border: 1px solid #cdb38b;
+  box-shadow: 0 0 0 2px #332331, inset 0 0 0 1px #f6e4c84f;
+}
+.counter-glass {
+  position: relative;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  color: var(--mirror-ink);
+  background:
+    linear-gradient(117deg, #ffffff10, transparent 32%, #b9d4e816 52%, transparent 65%),
+    linear-gradient(165deg, #435568, #28384b 45%, #1a2435);
+  box-shadow: inset 0 0 12px #070c15b0, inset 0 1px 2px #d7e9ef65;
+}
+.counter-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--sky-image) center / cover;
+  opacity: var(--glass-sky);
+  pointer-events: none;
+}
+.counter-idle, .counter-preview {
+  position: absolute;
+  inset: 0;
+  padding: 9px 16px;
+  transition: opacity 220ms ease;
+}
+.counter-idle {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  text-shadow: 0 1px 3px #151c26;
+}
+.counter-idle h2 {
+  margin: 3px 0;
+  color: #ecd3a0;
+  font: 600 clamp(24px, 3vw, 42px)/1 var(--font-serif);
+}
+.counter-idle p { margin: 5px 0 0; font-size: 12px; color: #eee8dd; }
+.counter-preview {
+  opacity: 0;
+  display: grid;
+  grid-template-columns: 43% minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  padding: 7px 12px;
+  gap: 13px;
+  text-shadow: 0 1px 3px #151c26;
+  pointer-events: none;
+}
+.counter-preview.is-visible { opacity: 1; }
+.desk.is-focused .counter-idle { opacity: 0; }
+.preview-media {
+  aspect-ratio: 16 / 10;
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #d3c19c6b;
+  background: #1b2636;
+}
+.preview-media img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.preview-media[hidden] { display: none; }
+.preview-media[hidden] + .preview-copy { grid-column: 1 / -1; }
+.preview-copy { min-width: 0; }
+.preview-copy p { margin: 0; }
+.preview-type { font-size: 10px; line-height: 1.2; color: #e3c7a2; letter-spacing: .08em; text-transform: uppercase; }
+.preview-title { font: 600 clamp(19px, 2.3vw, 27px)/1.05 var(--font-serif); padding: 3px 0; }
+.preview-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.25;
+  color: #f2eee8;
+}
+.preview-copy .hint-active { font-size: 10px; line-height: 1.2; color: #e8dcc4; margin-top: 3px; }
+.desk .hint-active { opacity: 1; filter: none; transform: none; text-shadow: 0 1px 3px #151c26; }
+
+@media (max-width: 840px) {
+  .desk {
+    --zoom: .95;
+    --badge-target: 55px;
+    --base-h: 16px;
+    --shelf-h: 28px;
+    --rear-depth: 46px;
+    --mirror-foot-depth: 24px;
+    margin: 0;
+    perspective: 1500px;
+    perspective-origin: 50% 100%;
+  }
+  .desk-plane { left: 4%; right: 4%; top: auto; bottom: 13px; transform-origin: 50% 100%; }
+  .counter-mirror {
+    left: 6%;
+    right: 6%;
+    --mirror-h: 96px;
+    padding: 4px;
+    background: linear-gradient(180deg, #8a7650, #4a3f2b 14%, #342c1f);
+    border: 1px solid #231c14;
+    box-shadow: 0 0 0 2px #332331, inset 0 1px 0 #d7bf93;
+    transform: translateZ(2px) rotateX(var(--mirror-lean));
+  }
+  .counter-support { display: block; }
+
+  /* Small screens show the title only, without the project preview. */
+  .counter-preview { display: none; }
+  .desk.is-focused .counter-idle { opacity: 1; }
+  .desk .motif-mugwort { top: 45%; left: 68%; width: 22%; }
+  .desk .motif-blooms { top: 22%; left: 75%; width: 18%; }
+}
+@media (min-width: 600px) and (max-width: 840px) {
+  .desk { --badge-target: 64px; }
+}
+@media (min-width: 760px) and (max-width: 840px) {
+  .desk { --badge-target: 72px; }
+}
+@media (max-height: 650px) and (max-width: 840px) {
+  .desk { --badge-target: 48px; }
+  .counter-mirror { --mirror-h: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .counter-idle, .counter-preview, .spot::before, .mirror, .motif { transition: none; }
+}
+
+
+/* =========================
+   Worktop Reflections
+   ========================= */
+
+.lacquer,
+.resin,
+.light,
+.mirrors {
+  position: absolute;
+  inset: 0;
+}
+
+/* Satin Plum Lacquer */
+.lacquer {
+  overflow: hidden;
+  background: var(--lacquer-image) var(--tex-x) 0 / var(--tex-w) var(--tex-h);
+}
+
+/* Polished Moonstone Resin, Flush With The Lacquer */
+.resin {
+  overflow: hidden;
+  background: var(--resin-image) var(--tex-x) 0 / var(--tex-w) var(--tex-h) no-repeat;
+  mask: url("assets/counter/resin-day.webp") var(--tex-x) 0 / var(--tex-w) var(--tex-h) no-repeat;
+}
+
+/* Light Across Both Materials */
+.light {
+  border-radius: inherit;
+  background: var(--light);
+  box-shadow: inset 0 1px 0 var(--rim-light), inset 0 8px 12px -9px var(--rim-light);
+}
+
+
+/* =========================
+   Reflections
+   ========================= */
+
+/* Reflection Strength */
+.desk {
+  --glow: var(--reflect, 1);
+  --env: 1;
+  --motif: .34;
+}
+
+
+/* Botanicals Below The Surface */
+.motif {
+  position: absolute;
+  opacity: min(.54, var(--motif) * var(--power) * var(--reflect, 1) * (1 + var(--stir, 0)));
+  pointer-events: none;
+  transition: opacity 600ms ease;
+}
+
+.desk.is-focused .motif { --stir: .25; }
+.desk .resin.is-stirred .motif { --stir: .8; }
+
+.motif-leaf,
+.motif-mugwort {
+  --power: var(--herb-power);
+  mix-blend-mode: var(--herb-blend);
+  filter: var(--herb-filter) blur(.6px);
+}
+
+.motif-blooms,
+.motif-drift {
+  --power: var(--flower-power);
+  mix-blend-mode: var(--flower-blend);
+  filter: var(--flower-filter) blur(.5px);
+}
+
+.motif-leaf { top: 15%; left: 85%; width: 12%; rotate: -28deg; }
+.motif-mugwort { top: 58%; left: 62%; width: 16%; rotate: 34deg; }
+.motif-blooms { top: 34%; left: 77%; width: 18%; rotate: -8deg; }
+.motif-drift { top: 24%; left: 56%; width: 10%; rotate: 20deg; }
+
+/* Still Copy Of The Sky Above */
+.sky-mirror {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 520px;
+  opacity: calc(var(--sky-opacity) * var(--env) * var(--glow));
+  mask-image: linear-gradient(#000 30%, transparent);
+}
+
+.sky-mirror .hero-sky {
+  background: none;
+  transform: scaleY(-1);
+}
+
+.sky-mirror .sky-cloud { animation: none; }
+
+/* Clouds By Day, Stars And Moon By Night */
+.sky-photo {
+  position: absolute;
+  inset: 0 -8% auto;
+  height: 100%;
+  background: var(--sky-image) 50% 0 / cover;
+  opacity: calc(var(--photo-opacity) * var(--env) * var(--glow));
+  mix-blend-mode: var(--photo-blend);
+  mask-image: linear-gradient(#000 35%, #0009 74%, transparent 100%);
+}
+
+.lacquer .sky-photo {
+  opacity: calc(var(--photo-opacity) * var(--lacquer-sky) * var(--env) * var(--glow));
+  filter: blur(8px);
+}
+
+/* Lantern Light */
+.lamp {
+  position: absolute;
+  top: -120px;
+  left: 40%;
+  width: 36%;
+  height: 420px;
+  background: radial-gradient(closest-side, var(--lamp), transparent);
+  opacity: var(--glow);
+}
+
+.lamp-water {
+  position: absolute;
+  top: 100px;
+  left: 81%;
+  width: 6%;
+  height: 220px;
+  background: radial-gradient(closest-side, var(--lamp-water), transparent);
+  opacity: calc(.6 * var(--glow));
+  filter: blur(4px);
+  mask-image: repeating-linear-gradient(#000 0 6px, rgba(0, 0, 0, .5) 11px, #000 19px, rgba(0, 0, 0, .7) 25px, #000 31px);
+}
+
+/* Pearl Sheen Shifts With The Tilt */
+.sheen {
+  position: absolute;
+  inset: -25%;
+  background: url("assets/counter/resin-sheen.webp") 50% 0 / cover;
+  opacity: calc(var(--sheen) * var(--reflect, 1));
+  mix-blend-mode: soft-light;
+}
+
+/* One Highlight Across Both Materials */
+.glide {
+  position: absolute;
+  top: 16%;
+  right: -20%;
+  left: -20%;
+  height: 65%;
+  opacity: var(--reflect, 1);
+  pointer-events: none;
+  transform: rotate(-7deg);
+}
+
+.lacquer .glide { background: linear-gradient(180deg, transparent, var(--glide-lacquer) 48%, transparent); }
+.resin .glide { background: linear-gradient(180deg, transparent 18%, var(--glide-resin) 47%, transparent 56%, var(--glide-lacquer) 64%, transparent 76%); }
+
+.ripple {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  margin: -70px 0 0 -70px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, transparent 40%, var(--ripple) 47%, transparent 56%, transparent 68%, var(--ripple) 82%, rgba(30, 40, 90, .36) 90%, transparent);
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+
+/* =========================
+   Ceramic Badges
+   ========================= */
+
+.desk-items {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.spot {
+  --s: var(--badge-size);
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  transform: translateZ(2px) rotate(var(--r));
+  transform-style: preserve-3d;
+}
+
+/* Light Under The Raised Badge */
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: -55%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--lift-glow), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.spot.is-active::before { opacity: 1; }
+
+.spot .badge { --lift-y: 0px; }
+
+/* Larger Touch Area */
+.spot .badge::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--s) * -.18);
+}
+
+.spot button.badge:hover,
+.spot button.badge:focus-visible { --lift-y: 0px; }
+
+.spot .badge.is-active { --lift-z: calc(var(--s) * .27); }
+.spot .badge.badge.is-pressed { --lift-z: calc(var(--s) * .08); }
+.spot .badge:focus-visible { --badge-focus: var(--focus); }
+.spot.on-resin { --focus: var(--hint); }
+
+/* Softer Lifted Shadow */
+.spot .badge.is-active .shadow-contact { opacity: calc(var(--shadow-power) * .16); }
+
+.spot .badge.is-active .shadow-cast {
+  opacity: calc(var(--shadow-power) * .5);
+  filter: blur(calc(var(--s) * .07));
+}
+
+/* Other Badges Step Back */
+.desk.is-focused .badge:not(.is-active) { --dim: var(--step-back); }
+
+/* Badge Reflections */
+.mirror {
+  --s: var(--badge-size);
+  position: absolute;
+  top: calc(var(--y) + var(--s) * .94);
+  left: calc(var(--x) + var(--s) * .02);
+  width: calc(var(--s) * .96);
+  height: calc(var(--s) * .58);
+  border-radius: calc(var(--s) * .27);
+  background: linear-gradient(180deg, transparent 18%, var(--under-side) 62%, var(--under-base) 100%);
+  opacity: calc(var(--strength) * var(--glow));
+  filter: blur(var(--soft));
+  mask-image: linear-gradient(transparent, #000 82%);
+  transform: rotate(calc(var(--r) * -1)) scaleY(-1);
+  pointer-events: none;
+  transition: translate 300ms ease, opacity 300ms ease;
+}
+
+.lacquer .mirror { --strength: var(--mirror-lacquer); --soft: 2.2px; }
+.resin .mirror { --strength: var(--mirror-resin); --soft: .9px; }
+
+.mirror.is-active {
+  opacity: calc(var(--strength) * var(--glow) * .65);
+  translate: 0 calc(var(--s) * .22);
+}
+
+
+
+@media (min-width: 841px) {
+  .hero-desk .hero-lantern { --lantern-size: clamp(96px, 17vh, 150px); }
+}
+@media (max-width: 840px) {
+  .desk { height: 39%; }
+  .desk-plane { height: clamp(210px, 31vh, 320px); }
+  .preview-text { font-size: 13px; }
+}
+/* Landscape phones have no room under the text, so the lantern sits beside it. */
+@media (max-width: 840px) and (max-height: 480px) {
+  .hero-desk .hero-grid { position: relative; }
+  .hero-desk .hero-lantern { position: absolute; top: 0; right: 0; margin: 0; }
+}
+@media (max-height: 650px) and (max-width: 840px) {
+  .desk { height: 44%; }
+  .preview-text { font-size: 12px; }
+}
+
+
+/* =========================
+   Rendered Counter
+   ========================= */
+
+/* One offline camera supplies the elevated shelf, props and front fascia. */
+/* The glass and worktop remain interactive through calibrated cut-outs. */
+.counter-render { display: contents; }
+
+@media (min-width: 841px) {
+  .desk {
+    --render-image: url("assets/counter/counter-riser-day.webp");
+    --zoom: .99;
+    --badge-target: 100px;
+    --rail: 0px;
+    --rear-depth: 260px;
+    --mirror-foot-depth: 0px;
+    inset: 0;
+    height: auto;
+    perspective: none;
+    pointer-events: none;
+  }
+  [data-theme="dark"] .desk {
+    --render-image: url("assets/counter/counter-riser-night.webp");
+  }
+
+  .counter-render {
+    display: block;
+    position: absolute;
+    width: 1516px;
+    height: 561px;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%) scale(calc(var(--render-scale, .8) * var(--zoom)));
+    transform-origin: 50% 100%;
+    isolation: isolate;
+  }
+  .counter-render::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: var(--render-image) center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+
+  /* Projection calibrated to the four corners of the full open worktop. */
+  /* z displacement still lifts the existing 3D badges towards the viewer. */
+  .counter-render .desk-plane {
+    top: 0;
+    left: 0;
+    right: auto;
+    width: 1400px;
+    height: 760px;
+    transform-origin: 0 0;
+    transform: matrix3d(0.888234944, 0, 0, 0, -0.1751461031, 0.4061160502, 0, -0.0002310635, 0, -0.72, 1, 0, 136.2355391912, 129.6788241536, 0, 1);
+    z-index: 1;
+  }
+  .counter-render .counter-shell { display: none; }
+  .counter-render .desk-surface {
+    box-shadow: inset 0 12px 18px -15px #100b1960;
+  }
+  .counter-render .desk-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, #1e122329, transparent 32%);
+    pointer-events: none;
+  }
+  .counter-render .spot { pointer-events: auto; }
+
+  /* The real bezel is in the render. Fit the live glass behind that bezel, */
+  /* rather than putting a second frame or a card on top. */
+  .counter-render > .counter-mirror {
+    left: 0;
+    top: 0;
+    right: auto;
+    width: 620px;
+    height: 142px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    transform-origin: 0 0;
+    transform: matrix3d(1.0009732945, 0, 0, 0, 0.1210310908, 1.0410085171, 0, 0.0001596716, 0, -0.72, 1, 0, 447.6982787046, 117.7141760749, 0, 1);
+    z-index: 2;
+  }
+  .counter-render > .counter-mirror .counter-idle,
+  .counter-render > .counter-mirror .counter-preview {
+    padding: 7px 17px;
+  }
+  .counter-render > .counter-mirror .counter-preview {
+    grid-template-columns: 33% minmax(0, 1fr);
+    gap: 14px;
+  }
+  .counter-render > .counter-mirror .preview-media { max-height: 104px; }
+
+  /* Text grows as the scene shrinks, so it stays readable on smaller screens. */
+  .counter-render > .counter-mirror { --fit: calc(1 / (var(--render-scale, .8) * var(--zoom))); }
+  .counter-render > .counter-mirror .preview-type,
+  .counter-render > .counter-mirror .hint-active { font-size: max(13px, calc(11px * var(--fit))); }
+  .counter-render > .counter-mirror .hint-idle { font-size: max(17px, calc(14px * var(--fit))); }
+  .counter-render > .counter-mirror .counter-idle h2 { font-size: max(42px, calc(23px * var(--fit))); }
+  .counter-render > .counter-mirror .preview-title { font-size: max(32px, calc(18.7px * var(--fit))); padding: 0; }
+  .counter-render > .counter-mirror .preview-text { font-size: max(15px, calc(12px * var(--fit))); -webkit-line-clamp: 3; }
+  .counter-render.is-compact > .counter-mirror .preview-text { -webkit-line-clamp: 2; }
+
+  /* The title and description sit on top. The category is at the bottom left and the link at the bottom right. */
+  .counter-render > .counter-mirror .preview-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title title" "text text" "type hint";
+    align-content: center;
+    column-gap: 14px;
+  }
+  .counter-render > .counter-mirror .preview-title { grid-area: title; }
+  .counter-render > .counter-mirror .preview-text { grid-area: text; margin-top: 4px; }
+  .counter-render > .counter-mirror .preview-type { grid-area: type; margin-top: 9px; color: #c4a97c; letter-spacing: .09em; white-space: nowrap; }
+  .counter-render > .counter-mirror .preview-copy .hint-active { grid-area: hint; margin-top: 9px; white-space: nowrap; }
+
+  /* Smaller scenes drop the less important parts to make room. */
+  .counter-render.is-compact > .counter-mirror .preview-media,
+  .counter-render.is-tiny > .counter-mirror .hint-active { display: none; }
+  .counter-render.is-compact > .counter-mirror .counter-preview { grid-template-columns: minmax(0, 1fr); padding-block: 3px; }
+}
+
+/* Reflections of the shelf, mirror and props are baked from the same camera. */
+/* The existing material masks keep them softer on lacquer than on resin. */
+.furniture-reflection {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+@media (min-width: 841px) {
+  .desk {
+    --furniture-reflection: url("assets/counter/counter-riser-reflection-day.webp");
+  }
+  [data-theme="dark"] .desk {
+    --furniture-reflection: url("assets/counter/counter-riser-reflection-night.webp");
+  }
+  .furniture-reflection {
+    display: block;
+    background: var(--furniture-reflection) 0 0 / 100% 100% no-repeat;
+    opacity: .32;
+    mask-image: linear-gradient(#000 40%, #000b 65%, transparent 96%);
+  }
+  .lacquer .furniture-reflection {
+    opacity: .18;
+    filter: blur(2px);
+  }
+  .resin .furniture-reflection {
+    opacity: .32;
+    filter: blur(.7px);
+  }
+  .resin.is-stirred .furniture-reflection { opacity: .27; }
+  .desk .motif-mugwort { top: 63%; left: 65%; }
+  .desk .motif-blooms { top: 46%; left: 79%; }
+}
+
+

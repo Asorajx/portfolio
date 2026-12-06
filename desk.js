@@ -1,144 +1,306 @@
 /* =========================
-   Desk Badges
+   Counter Badges and Mirror
    ========================= */
 
-/* Put a badge on the desk for every featured project. Hovering shows a preview, and clicking opens the project. */
+/* The worktop, its reflection layers and the furniture share one perspective. */
 ;(function setupDesk() {
   const hero = document.getElementById('home')
   const desk = hero?.querySelector('.desk')
+  const plane = desk?.querySelector('.desk-plane')
+  const render = desk?.querySelector('.counter-render')
+  const mirrorPanel = desk?.querySelector('.counter-mirror')
+  const rendered = window.matchMedia('(min-width: 841px)')
   const items = desk?.querySelector('.desk-items')
+  const surface = desk?.querySelector('.desk-surface')
+  const resin = desk?.querySelector('.resin')
+  const preview = desk?.querySelector('.counter-preview')
+  const previewMedia = preview?.querySelector('.preview-media')
   const hintIdle = desk?.querySelector('.hint-idle')
   const hintActive = desk?.querySelector('.hint-active')
   const featuredProjects = window.ProjectManager?.getFeatured() || []
-  let lastPointer = 'mouse'
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const turns = [-10, 8, -4, 12, 6, -7, 9]
+  const videoStills = ['tenax', 'writepretty', 'loop', 'starjot']
+  const spots = []
+  let lastPointer = window.matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse'
   let active = -1
 
-  if (!hero || !desk || !items || !featuredProjects.length) return
+  if (!hero || !desk || !plane || !items || !featuredProjects.length) return
 
-  const badges = []
-  const preview = document.createElement('div')
+  /* The seam is sampled from the actual alpha mask, including the gold inlay. */
+  const shore = [0.6415, 0.6075, 0.5605, 0.5105, 0.4565, 0.41, 0.3855, 0.3775, 0.386, 0.409, 0.4385, 0.4815, 0.523, 0.545, 0.5505, 0.5455, 0.529, 0.502, 0.482, 0.474, 0.4735, 0.4795, 0.4865, 0.4925, 0.496]
 
-  /* Where badges rest on the left of the desk: x (percent), y (px) and a slight turn. */
-  const badgeSpots = [[10, 170, -10], [30, 235, 8], [13, 300, -4], [34, 165, 12], [22, 355, 6]]
+  function onResin(x, y) {
+    const v = Math.min(1, Math.max(0, y / plane.offsetHeight)) * (shore.length - 1)
+    const index = Math.min(shore.length - 2, Math.floor(v))
+    const edge = shore[index] + (shore[index + 1] - shore[index]) * (v - index)
 
-  function makeLayer(className) {
-    const layer = document.createElement('span')
-
-    layer.className = className
-    return layer
+    return x / plane.offsetWidth > edge
   }
 
-  preview.className = 'desk-preview'
-  preview.setAttribute('aria-hidden', 'true')
-  preview.innerHTML =
-    '<div class="desk-preview-copy"><p class="desk-preview-type"></p><p class="desk-preview-title"></p><p class="desk-preview-text"></p></div>'
-  items.append(preview)
+  /* How far down the hero text and lantern reach, measured from the top of the hero. */
+  function contentBottom() {
+    const top = hero.getBoundingClientRect().top
 
-  /* Use the project's badge image, or its first letter until one is added. */
-  function fillBadge(face, project) {
-    const image = document.createElement('img')
+    return Math.max(...['.hero-tagline', '.hero-brief', '.hero-lantern'].map(selector => {
+      const element = hero.querySelector(selector)
 
-    image.src = `assets/badges/${project.id}.png`
-    image.alt = ''
-    image.addEventListener('error', () => {
-      face.textContent = project.title[0]
+      return element?.offsetParent ? element.getBoundingClientRect().bottom - top : 0
+    }))
+  }
+
+  /* The original textures keep the same mapping for both materials, the mask and the inlay. */
+  function place() {
+    /* Fit the counter into the space left under the hero text and lantern. */
+    if (render && mirrorPanel) {
+      if (rendered.matches) {
+        if (mirrorPanel.parentElement !== render) render.append(mirrorPanel)
+        plane.style.height = ''
+        hero.style.removeProperty('--hero-drop')
+
+        const room = hero.offsetHeight - contentBottom() - 16
+        const zoom = parseFloat(getComputedStyle(desk).getPropertyValue('--zoom'))
+        const widthScale = window.innerWidth * .97 / 1508
+        const scale = Math.max(.3, Math.min(widthScale, room / (561 * zoom)))
+        const free = room - 561 * scale * zoom
+
+        /* Spare height moves the text down a little, so the gap above the counter stays even. */
+        if (free > 40) hero.style.setProperty('--hero-drop', `${Math.min(60, (free - 40) * .4).toFixed(0)}px`)
+
+        const shown = scale * zoom
+        desk.style.setProperty('--render-scale', scale.toFixed(5))
+        render.classList.toggle('is-compact', shown < .7)
+        render.classList.toggle('is-tiny', shown < .45)
+      } else {
+        if (mirrorPanel.parentElement !== plane) plane.insertBefore(mirrorPanel, items)
+
+        /* The worktop takes the height left under the lantern, a little at a time. */
+        const top = hero.getBoundingClientRect().top
+        const limit = Math.min(window.innerWidth * .95, 460)
+        let height = limit
+
+        hero.style.removeProperty('--hero-drop')
+
+        for (let pass = 0; pass < 5; pass++) {
+          plane.style.height = `${height.toFixed(0)}px`
+
+          const gap = mirrorPanel.getBoundingClientRect().top - top - contentBottom() - 14
+
+          if (Math.abs(gap) < 3 || (gap > 0 && height >= limit)) break
+          height = Math.min(limit, Math.max(150, height + gap / .65))
+        }
+
+        /* On tall screens the worktop cannot grow any more, so the text moves down a little to share the spare height. */
+        const spare = mirrorPanel.getBoundingClientRect().top - top - contentBottom() - 14
+
+        if (height >= limit && spare > 40) hero.style.setProperty('--hero-drop', `${Math.min(120, spare * .35).toFixed(0)}px`)
+      }
+    }
+
+    const wide = plane.offsetWidth
+    const tall = plane.offsetHeight
+    const style = getComputedStyle(desk)
+    const rail = parseFloat(style.getPropertyValue('--rail'))
+    const rear = parseFloat(style.getPropertyValue('--rear-depth'))
+      + parseFloat(style.getPropertyValue('--mirror-foot-depth')) + 4
+    const preferred = parseFloat(style.getPropertyValue('--badge-target'))
+    const count = spots.length
+    const cols = count <= 4 ? count : Math.ceil(count / 2)
+    const rows = Math.ceil(count / cols)
+    const span = wide - 2 * rail - 28
+    const depth = tall - rear - 22
+    const size = Math.min(preferred, span / cols * .78, depth / rows * .78)
+    const cell = span / cols
+    const rowHeight = depth / rows
+
+    desk.style.setProperty('--badge-size', `${size.toFixed(1)}px`)
+    surface.style.setProperty('--tex-w', `${wide}px`)
+    surface.style.setProperty('--tex-h', `${tall}px`)
+    surface.style.setProperty('--tex-x', '0px')
+
+    spots.forEach((spot, index) => {
+      const row = Math.floor(index / cols)
+      const col = index % cols
+      const inRow = Math.min(cols, count - row * cols)
+      const x = rail + 14 + (span - inRow * cell) / 2 + cell * (col + .5) - size / 2
+      const y = rear + 10 + rowHeight * (row + .5) - size / 2 + (col % 2 ? 4 : -4)
+
+      for (const element of [spot.element, ...spot.mirrors]) {
+        element.style.setProperty('--x', `${x.toFixed(1)}px`)
+        element.style.setProperty('--y', `${y.toFixed(1)}px`)
+      }
+
+      spot.element.classList.toggle('on-resin', onResin(x + size / 2, y + size / 2))
     })
-    face.append(image)
   }
 
-  /* The preview shows the project's type and team, name and summary. */
-  function showPreview(project) {
-    preview.querySelector('.desk-preview-type').textContent = `${project.type} · ${project.team === 'group' ? 'Group' : 'Solo'}`
-    preview.querySelector('.desk-preview-title').textContent = project.title
-    preview.querySelector('.desk-preview-text').textContent = project.summary
+  /* A reflection shows the underside and the lower ceramic wall, not the printed logo. */
+  function createMirror(badge, turn) {
+    const mirror = document.createElement('span')
+    const celadon = badge.classList.contains('badge-celadon')
+
+    mirror.className = 'mirror'
+    mirror.style.setProperty('--r', turn)
+    mirror.style.setProperty('--under-base', celadon ? '#a38c70' : '#4d9b75')
+    mirror.style.setProperty('--under-side', celadon ? '#9bbdad' : '#367356')
+    return mirror
   }
 
-  function activate(index) {
-    active = index
-    showPreview(featuredProjects[index])
-    desk.classList.add('is-focused')
-    document.documentElement.classList.add('desk-focused')
-    preview.classList.add('is-visible')
-    badges.forEach((badge, badgeIndex) => badge.classList.toggle('is-active', badgeIndex === index))
-  }
-
-  /* The hint's wording follows the kind of pointer. */
   function setHint() {
     const touch = lastPointer === 'touch'
 
-    if (hintIdle) hintIdle.textContent = touch ? 'Tap any badge' : 'Hover any badge'
-    if (hintActive) hintActive.textContent = touch ? 'Tap again to see more' : 'Click to see more'
+    hintIdle.textContent = touch ? 'Tap any badge' : 'Hover any badge'
+    hintActive.textContent = touch ? 'Tap again to view →' : 'Click to view →'
+  }
+
+  /* The project image is loaded only when its badge is first explored. */
+  function showPreview(project) {
+    preview.querySelector('.preview-type').textContent = `${project.type} · ${project.team === 'group' ? 'Group' : 'Solo'}`
+    preview.querySelector('.preview-title').textContent = project.title
+    preview.querySelector('.preview-text').textContent = project.summary
+
+    const source = project.demoImages?.[0] || (videoStills.includes(project.id) ? `assets/previews/${project.id}.jpg` : '')
+    previewMedia.hidden = !source
+    if (!source) return
+
+    if (previewMedia.dataset.source !== source || !previewMedia.firstElementChild) {
+      const image = document.createElement('img')
+
+      image.alt = ''
+      image.src = source
+      image.addEventListener('error', () => {
+        if (previewMedia.firstElementChild === image) previewMedia.hidden = true
+      })
+      previewMedia.dataset.source = source
+      previewMedia.replaceChildren(image)
+    }
+  }
+
+  function mark() {
+    desk.classList.toggle('is-focused', active >= 0)
+    preview.classList.toggle('is-visible', active >= 0)
+    spots.forEach((spot, index) => {
+      spot.element.classList.toggle('is-active', index === active)
+      spot.badge.classList.toggle('is-active', index === active)
+      spot.mirrors.forEach(mirror => mirror.classList.toggle('is-active', index === active))
+    })
+    setHint()
+  }
+
+  /* Only the resin ripples. The furniture and lacquer remain still. */
+  function ripple(spot) {
+    const half = spot.element.offsetWidth / 2
+    const x = spot.element.offsetLeft + half
+    const y = spot.element.offsetTop + half
+
+    if (calm.matches || !onResin(x, y)) return
+
+    const ring = document.createElement('span')
+
+    ring.className = 'ripple'
+    ring.style.left = `${x}px`
+    ring.style.top = `${y}px`
+    resin.append(ring)
+    resin.classList.add('is-stirred')
+    ring.animate(
+      [{ transform: 'scale(.5)', opacity: .8 }, { opacity: .55, offset: .4 }, { transform: 'scale(2.8)', opacity: 0 }],
+      { duration: 1400, easing: 'cubic-bezier(.2, .6, .3, 1)' }
+    ).onfinish = () => {
+      ring.remove()
+      if (!resin.querySelector('.ripple')) resin.classList.remove('is-stirred')
+    }
+  }
+
+  function activate(index) {
+    if (active === index) return
+    active = index
+    showPreview(spots[index].project)
+    mark()
+    ripple(spots[index])
   }
 
   function deactivate() {
     active = -1
-    desk.classList.remove('is-focused')
-    document.documentElement.classList.remove('desk-focused')
-    preview.classList.remove('is-visible')
-    badges.forEach(badge => badge.classList.remove('is-active'))
-  }
-
-  /* Open the project full page, growing out of its badge. */
-  function openProject(project, badge) {
-    window.DrawerCabinet?.open(project.id, badge)
+    mark()
   }
 
   featuredProjects.forEach((project, index) => {
-    const badge = document.createElement('button')
-    const face = document.createElement('span')
-    const [x, y, tilt] = badgeSpots[index % badgeSpots.length]
+    const element = document.createElement('div')
+    const badge = createBadge(project, { size: 68, interactive: true, logoPath: 'assets/badges/', followPointer: false })
+    const turn = `${turns[index % turns.length]}deg`
+    const mirrors = [createMirror(badge, turn), createMirror(badge, turn)]
 
-    badge.className = 'desk-badge'
-    badge.type = 'button'
+    element.className = 'spot'
+    element.style.setProperty('--r', turn)
+    badge.classList.add('desk-badge')
+    badge.style.setProperty('--s', 'var(--badge-size)')
     badge.setAttribute('aria-label', `${project.title}, open project`)
-    badge.style.setProperty('--x', `${x}%`)
-    badge.style.setProperty('--y', `${y}px`)
-    badge.style.setProperty('--r', `${tilt}deg`)
-    face.className = 'desk-badge-face'
-    fillBadge(face, project)
-    badge.append(makeLayer('desk-badge-shadow'))
-
-    /* Three layers under the face make the badge look thick. */
-    for (let layer = 0; layer < 4; layer++) {
-      const edge = makeLayer('desk-badge-edge')
-
-      edge.style.setProperty('--layer', layer)
-      badge.append(edge)
-    }
-
-    badge.append(face)
+    badge.setAttribute('aria-description', project.summary)
 
     badge.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'touch') activate(index)
     })
     badge.addEventListener('pointerleave', event => {
-      if (event.pointerType !== 'touch') deactivate()
+      if (event.pointerType !== 'touch' && !badge.matches(':focus-visible')) deactivate()
     })
-    badge.addEventListener('focus', () => activate(index))
+    badge.addEventListener('focus', () => {
+      if (badge.matches(':focus-visible')) activate(index)
+    })
     badge.addEventListener('blur', deactivate)
     badge.addEventListener('click', () => {
-      /* On touch screens the first tap previews and the second tap opens. */
+      /* First tap previews, second tap opens through the existing cabinet. */
       if (lastPointer === 'touch' && active !== index) {
         activate(index)
         return
       }
 
-      openProject(project, badge)
+      window.DrawerCabinet?.open(project.id, badge)
+      deactivate()
     })
 
-    items.append(badge)
-    badges.push(badge)
+    element.append(badge)
+    items.append(element)
+    resin.querySelector('.mirrors').append(mirrors[0])
+    surface.querySelector('.lacquer .mirrors').append(mirrors[1])
+    spots.push({ element, badge, mirrors, project })
   })
 
-  /* Phones and tablets start with the tap wording. */
-  lastPointer = window.matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse'
-  setHint()
+  const sky = hero.querySelector('.hero-sky').cloneNode(true)
+  surface.querySelector('.sky-mirror').append(sky)
+
+  /* The reflection is static between scroll/hover events, not a second animated sky. */
+  sky.classList.add('is-offscreen')
 
   document.addEventListener('pointerdown', event => {
     lastPointer = event.pointerType
     setHint()
-    if (lastPointer === 'touch' && !event.target.closest('.desk-badge')) deactivate()
+    if (!event.target.closest('.desk-badge')) deactivate()
   })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') deactivate()
+  })
+
+  window.addEventListener('resize', place)
+  window.addEventListener('load', place)
+  document.fonts?.ready.then(place)
+
+  /* The text and lantern settle after the fonts arrive, so fit again whenever they change size. */
+  if (window.ResizeObserver) {
+    let queued = 0
+
+    const queue = () => {
+      cancelAnimationFrame(queued)
+      queued = requestAnimationFrame(place)
+    }
+
+    new ResizeObserver(queue).observe(hero.querySelector('.hero-grid') || hero)
+
+    /* The intro animation moves the text, so fit again when it ends. */
+    hero.addEventListener('animationend', queue)
+  }
+
+  place()
+  setHint()
 })()
 
 
@@ -159,7 +321,7 @@
   if (!lantern || !hero || !window.LanternFlight) return
 
   function startFlight(href) {
-    const { flyer, start } = window.LanternFlight.makeFlyer(lantern, hero.style.getPropertyValue('--hero-scroll') || 0)
+    const { flyer, start } = window.LanternFlight.makeFlyer(lantern)
     const streamAway = [...hero.querySelectorAll('.hero-desk > .container, .desk')]
     const clouds = [...hero.querySelectorAll('.sky-cloud')]
 
@@ -222,7 +384,7 @@
 
   if (arrival === 'home' && !reducedMotion.matches) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      const { flyer, start } = window.LanternFlight.makeFlyer(lantern, 0)
+      const { flyer, start } = window.LanternFlight.makeFlyer(lantern)
       /* The lantern comes home from the right, the way it left About. */
       const fromX = window.innerWidth - start.left + 160
 
@@ -253,107 +415,3 @@
   }
 })()
 
-
-/* =========================
-   Navbar and Clouds on Scroll
-   ========================= */
-
-/* The hero stays pinned while its desk tilts and grows. --hero-scroll is how far through that pinned scroll you are (0 to 1). The navbar gets its frosted bar as soon as the page scrolls. */
-;(function setupHeroScroll() {
-  const track = document.querySelector('.hero-track')
-  const hero = document.getElementById('home')
-  let frame = 0
-
-  if (!track || !hero) return
-
-  function update() {
-    frame = 0
-
-    const pinned = track.offsetHeight - hero.offsetHeight
-    const progress = pinned > 0 ? Math.min(Math.max(window.scrollY / pinned, 0), 1) : 0
-
-    hero.style.setProperty('--hero-scroll', progress.toFixed(3))
-  }
-
-  window.addEventListener('scroll', () => {
-    if (!frame) frame = requestAnimationFrame(update)
-  }, { passive: true })
-  window.addEventListener('resize', update)
-
-  update()
-})()
-
-
-/* =========================
-   Desk Scroll Steps
-   ========================= */
-
-/* The hero scrolls in steps, so it is always clear where to stop. One scroll tips the desk up and brings it into focus. The next scroll moves on to the cabinet. Scrolling back up reverses each step. Touch screens get the same steps from CSS scroll snapping instead. */
-;(function setupDeskSteps() {
-  const track = document.querySelector('.hero-track')
-  const hero = document.getElementById('home')
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const touchScreen = window.matchMedia('(pointer: coarse)')
-  const moveTime = 800
-  const stepKeys = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ']
-  let locked = false
-  let settling = false
-  let userScrolling = false
-  let userTimer = 0
-  let lastWheel = 0
-  let lastY = window.scrollY
-
-  if (!track || !hero) return
-
-  function markUserScroll() {
-    userScrolling = true
-    clearTimeout(userTimer)
-    userTimer = setTimeout(() => { userScrolling = false }, 200)
-  }
-
-  /* While a step is moving, and while trackpad momentum from the last flick is dying out, scrolling is ignored. */
-  function handleInput(event) {
-    const gap = event.timeStamp - lastWheel
-
-    if (event.type === 'wheel') lastWheel = event.timeStamp
-
-    if (locked || (settling && event.type === 'wheel' && gap < 120)) {
-      event.preventDefault()
-      return
-    }
-
-    settling = false
-    markUserScroll()
-  }
-
-  function moveTo(top) {
-    window.scrollTo({ top, behavior: 'smooth' })
-    locked = true
-    setTimeout(() => {
-      locked = false
-      settling = true
-    }, moveTime)
-  }
-
-  window.addEventListener('wheel', handleInput, { passive: false })
-  window.addEventListener('keydown', event => {
-    if (!stepKeys.includes(event.key) || event.target.closest('input, textarea, select, button')) return
-    handleInput(event)
-  })
-
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY
-    const stop = track.offsetHeight - hero.offsetHeight
-    const next = track.offsetHeight
-
-    /* Only the user's own scrolling steps, not links or badge clicks that scroll the page. */
-    if (!reducedMotion.matches && !touchScreen.matches && userScrolling && !locked && stop > 0 && y !== lastY) {
-      const down = y > lastY
-
-      if (y > 2 && y < stop - 2) moveTo(down ? stop : 0)
-      else if (y > stop + 2 && y < next - 2) moveTo(down ? next : stop)
-    }
-
-    lastY = y
-  }, { passive: true })
-})()

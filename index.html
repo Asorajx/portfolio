@@ -50,7 +50,12 @@
   <!-- Book Preview Styles -->
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="sky.css">
+  <link rel="stylesheet" href="lantern.css">
+  <link rel="stylesheet" href="lantern-materials.css">
   <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="badge-component.css">
+  <link rel="stylesheet" href="counter.css">
+  <link rel="stylesheet" href="hero-compact.css">
   <meta name="theme-color" content="#f3eedf" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#19211d" media="(prefers-color-scheme: dark)">
 </head>
@@ -125,7 +130,6 @@
        Hero and Desk
        ========================= -->
 
-    <div class="hero-track">
     <section id="home" class="hero-desk" aria-labelledby="heroTitle">
       <div class="hero-sky" aria-hidden="true">
         <span class="sky-stars"></span>
@@ -142,29 +146,72 @@
         </div>
 
         <div class="hero-aside">
-          <p class="hero-brief">Cybersecurity student who builds apps and websites. I care most about design and the small details that make something feel right to use.</p>
+          <p class="hero-brief">Cybersecurity student who cares most about design and the small details that make something feel right to use.</p>
 
-          <a class="hero-lantern" href="./about.html" aria-label="About me">
-            <span class="lantern-glow" aria-hidden="true"></span>
-            <svg class="lantern-art" viewBox="0 0 110 106" aria-hidden="true" focusable="false"><defs><radialGradient id="lanternPaper" cx=".5" cy=".78" r=".85"><stop offset="0" style="stop-color: var(--lantern-core)"/><stop offset=".4" style="stop-color: var(--lantern-mid)"/><stop offset="1" style="stop-color: var(--lantern-edge)"/></radialGradient><linearGradient id="lanternShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3d14" stop-opacity=".3"/><stop offset=".3" stop-color="#7a3d14" stop-opacity="0"/><stop offset=".7" stop-color="#7a3d14" stop-opacity="0"/><stop offset="1" stop-color="#7a3d14" stop-opacity=".36"/></linearGradient><radialGradient id="lanternInner" cx=".5" cy=".8" r=".55"><stop offset="0" stop-color="#fff9e3" stop-opacity=".85"/><stop offset="1" stop-color="#fff2c2" stop-opacity="0"/></radialGradient></defs><path class="lantern-flame" d="M55 92 C50 98 51 103 55 105 C59 103 60 98 55 92 Z"/><path class="lantern-core" d="M55 96 C53 99 53.4 102 55 103 C56.6 102 57 99 55 96 Z"/><path class="lantern-body" d="M30 28 H80 C92 36 102 46 104 58 C100 68 92 76 86 82 H24 C18 76 10 68 6 58 C8 46 18 36 30 28 Z"/><path class="lantern-shade" d="M30 28 H80 C92 36 102 46 104 58 C100 68 92 76 86 82 H24 C18 76 10 68 6 58 C8 46 18 36 30 28 Z"/><path class="lantern-inner" d="M30 28 H80 C92 36 102 46 104 58 C100 68 92 76 86 82 H24 C18 76 10 68 6 58 C8 46 18 36 30 28 Z"/><path class="lantern-lozenge" d="M19 52 L24 60 L19 68 L14 60 Z"/><path class="lantern-lozenge" d="M91 52 L96 60 L91 68 L86 60 Z"/><path class="lantern-line" d="M37 28 C30 44 27 62 30 82 M73 28 C80 44 83 62 80 82"/><path class="lantern-frame" d="M30 28 H80 C92 36 102 46 104 58 C100 68 92 76 86 82 H24 C18 76 10 68 6 58 C8 46 18 36 30 28 Z M33 31 C21 38 13 47 11 58 C15 67 21 74 27 79 H83 C89 74 95 67 99 58 C97 47 89 38 77 31 Z" fill-rule="evenodd"/><path class="lantern-frame" d="M55 1.5 L58.5 6.5 L55 11.5 L51.5 6.5 Z M54 11 H56 V16 H54 Z"/><path class="lantern-frame" d="M37 17 Q55 8 73 17 L80 24 H30 Z M28 24 H82 V29 H28 Z"/><path class="lantern-frame" d="M18 81 H92 V87 H18 Z M22 87 H88 L83 95 H27 Z"/><g aria-hidden="true"><path id="lanternLine0" d="M36 55 Q55 58.5 74 55" fill="none"/><path id="lanternLine1" d="M44 71 Q55 73.5 66 71" fill="none"/><text class="lantern-text" font-size="14.5" text-anchor="middle"><textPath href="#lanternLine0" startOffset="50%">About</textPath></text><text class="lantern-text" font-size="14.5" text-anchor="middle"><textPath href="#lanternLine1" startOffset="50%">me</textPath></text></g></svg>
-          </a>
+          <a class="hero-lantern" href="./about.html" aria-label="About me" data-words="About|me"></a>
+          <!-- Drawn straight away, so the lantern is there from the first frame. -->
+          <script src="lantern-art.js"></script>
         </div>
       </div>
 
       <div class="desk">
-        <div class="desk-plane">
-          <div class="desk-surface" aria-hidden="true"></div>
-          <p class="desk-title" aria-hidden="true">Featured Work</p>
-          <p class="desk-sub" aria-hidden="true">A few I'm proud of, hand-picked from the cabinet below</p>
-          <p class="desk-hint" aria-hidden="true"><span class="hint-idle">Hover any badge</span><span class="hint-active">Click to see more</span></p>
-          <div class="desk-props" aria-hidden="true">
-            <span class="desk-groove"></span>
+        <div class="counter-render">
+          <div class="desk-plane">
+            <div class="desk-surface" aria-hidden="true">
+              <div class="lacquer">
+                <div class="sky-photo"></div>
+                <div class="furniture-reflection"></div>
+                <div class="lamp"></div>
+                <div class="glide"></div>
+                <div class="mirrors"></div>
+              </div>
+              <div class="resin">
+                <img class="motif motif-leaf" src="assets/counter/motif-leaf.webp" alt="">
+                <img class="motif motif-mugwort" src="assets/counter/motif-mugwort.webp" alt="">
+                <img class="motif motif-blooms" src="assets/counter/motif-blooms.webp" alt="">
+                <img class="motif motif-drift" src="assets/counter/motif-drift.webp" alt="">
+                <div class="sky-mirror"></div>
+                <div class="sky-photo"></div>
+                <div class="furniture-reflection"></div>
+                <div class="lamp-water"></div>
+                <div class="sheen"></div>
+                <div class="glide"></div>
+                <div class="mirrors"></div>
+              </div>
+              <div class="light"></div>
+            </div>
+
+            <!-- The counter is built in the same 3D coordinate space as the desk. -->
+            <div class="counter-shell" aria-hidden="true">
+              <div class="counter-shelf"></div>
+              <div class="counter-shelf-edge"></div>
+              <div class="counter-support counter-support-left"></div>
+              <div class="counter-support counter-support-right"></div>
+              <div class="counter-front"></div>
+            </div>
+
+            <div class="counter-mirror">
+              <div class="counter-glass">
+                <div class="counter-idle">
+                  <h2>Featured Work</h2>
+                  <p class="hint-idle">Hover any badge</p>
+                </div>
+                <div class="counter-preview" aria-hidden="true">
+                  <div class="preview-media"></div>
+                  <div class="preview-copy">
+                    <p class="preview-type"></p>
+                    <p class="preview-title"></p>
+                    <p class="preview-text"></p>
+                    <p class="hint-active">Click to see more</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="desk-items" role="group" aria-label="Featured projects"></div>
           </div>
-          <div class="desk-items" role="group" aria-label="Featured projects"></div>
         </div>
       </div>
     </section>
-    </div>
 
 
   <!-- =========================
@@ -396,6 +443,7 @@
   <script src="contact.js"></script>
   <script src="cabinet.js"></script>
   <script src="lantern.js"></script>
+  <script src="badge-component.js"></script>
   <script src="desk.js"></script>
 </body>
 </html>

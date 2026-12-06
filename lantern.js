@@ -17,7 +17,7 @@ window.LanternFlight = (function () {
   }
 
   /* A copy of the lantern on the page itself, so no transform on the page can move it. */
-  function makeFlyer(lantern, heroScroll = 0) {
+  function makeFlyer(lantern) {
     const start = lantern.getBoundingClientRect()
     const flyer = lantern.cloneNode(true)
 
@@ -25,7 +25,7 @@ window.LanternFlight = (function () {
     flyer.removeAttribute('href')
     flyer.removeAttribute('id')
     flyer.classList.add('is-flying')
-    flyer.style.cssText = `--hero-scroll: ${heroScroll}; position: fixed; z-index: 200; margin: 0; left: ${start.left}px; top: ${start.top}px; width: ${start.width}px; height: ${start.height}px; filter: url(#lanternBlur);`
+    flyer.style.cssText = `position: fixed; z-index: 200; margin: 0; left: ${start.left}px; top: ${start.top}px; width: ${start.width}px; height: ${start.height}px; filter: url(#lanternBlur);`
     document.body.append(flyer)
     lantern.style.visibility = 'hidden'
 
@@ -38,8 +38,6 @@ window.LanternFlight = (function () {
     const lanternEffect = document.getElementById('lanternBlurFx')
     const end = performance.now() + duration
     let lastX = element.getBoundingClientRect().left
-
-    ensureBlurFilter()
 
     function step() {
       if (performance.now() > end) {
@@ -60,45 +58,63 @@ window.LanternFlight = (function () {
     requestAnimationFrame(step)
   }
 
-  /* Leave glowing embers behind the flyer. They are shed from its flame, float up and drift a little, then fade. The faster it flies, the more it sheds. */
-  function trail(flyer, duration) {
-    const colours = ['#fff0c0', '#ffd27a', '#ffb45c', '#ff9a4a']
-    const begin = performance.now()
-    let last = null
+  const embers = []
+  let nextEmber = 0
 
-    function spawn(x, y, spread) {
+  /* A fixed set of embers is made once, then reused. They sit on the page, so the lantern leaves them behind. */
+  function fillEmbers() {
+    while (embers.length < 80) {
       const ember = document.createElement('span')
-      const size = 2 + Math.random() * 4
-      const colour = colours[Math.floor(Math.random() * colours.length)]
+      const size = 5 + Math.random() * 8
 
       ember.className = 'lantern-ember'
-      Object.assign(ember.style, {
-        left: `${x + (Math.random() - .5) * spread - size / 2}px`,
-        top: `${y + (Math.random() - .5) * 8 - size / 2}px`,
-        width: `${size}px`,
-        height: `${size}px`,
-        background: colour,
-        boxShadow: `0 0 ${size * 2.5}px ${size * .5}px rgba(255, 170, 80, .65)`,
-      })
+      ember.style.width = ember.style.height = `${size}px`
       document.body.append(ember)
-      ember.animate([
-        { transform: 'translate(0, 0) scale(1)', opacity: 1 },
-        { transform: `translate(${(Math.random() - .5) * 56}px, ${-(16 + Math.random() * 56)}px) scale(.2)`, opacity: 0 },
-      ], { duration: 700 + Math.random() * 900, easing: 'cubic-bezier(.2, .6, .3, 1)' }).finished.then(() => ember.remove(), () => ember.remove())
+      embers.push(ember)
     }
+  }
+
+  function releaseEmber(x, y) {
+    const ember = embers[nextEmber]
+    const endX = x + (Math.random() - .5) * 56
+    const endY = y - (16 + Math.random() * 56)
+
+    nextEmber = (nextEmber + 1) % embers.length
+    ember.animate([
+      { transform: `translate(${x}px, ${y}px) translate(-50%, -50%) scale(1)`, opacity: 1 },
+      { transform: `translate(${endX}px, ${endY}px) translate(-50%, -50%) scale(.25)`, opacity: 0 },
+    ], { duration: 700 + Math.random() * 900, easing: 'cubic-bezier(.2, .6, .3, 1)' })
+  }
+
+  /* Embers escape from the opening under the flyer at uneven moments, float up and drift a little, then fade. */
+  function trail(flyer, duration) {
+    const opening = flyer.querySelector('.lantern-opening')
+    const begin = performance.now()
+    let last = null
+    let wait = 0
+
+    fillEmbers()
 
     function step(now) {
       if (now - begin > duration || !flyer.isConnected) return
 
-      const box = flyer.getBoundingClientRect()
-      const x = box.left + box.width * .5
-      const y = box.top + box.height * .88
-      const speed = last ? Math.hypot(x - last[0], y - last[1]) : 0
+      const box = opening.getBoundingClientRect()
+      const x = box.left + box.width / 2
+      const y = box.top + box.height / 2
 
-      last = [x, y]
-      if (document.getElementsByClassName('lantern-ember').length < 140) {
-        for (let i = 0, count = Math.min(4, 1 + Math.floor(speed / 14)); i < count; i++) spawn(x, y, box.width * .4)
+      /* Timed rather than counted per frame, so fast screens do not shed more. */
+      if (last) {
+        wait -= now - last.time
+
+        for (let i = 0; wait <= 0 && i < 3; i++) {
+          const along = Math.random()
+
+          releaseEmber(last.x + (x - last.x) * along + (Math.random() - .5) * box.width * .8, last.y + (y - last.y) * along)
+          wait += 6 + Math.random() * 16
+        }
       }
+
+      last = { x, y, time: now }
       requestAnimationFrame(step)
     }
 
@@ -199,6 +215,11 @@ window.LanternFlight = (function () {
     })
   }
 
+  /* Back can bring a page up exactly as the flight left it, faded out, so it is loaded afresh. */
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && document.querySelector('body > .is-flying')) window.location.reload()
+  })
+
   return { ensureBlurFilter, makeFlyer, trackBlur, trail, flyLoop, streamContent }
 })()
 
@@ -228,11 +249,8 @@ window.LanternFlight = (function () {
   lantern.className = 'hero-lantern about-lantern'
   lantern.href = './index.html'
   lantern.setAttribute('aria-label', 'Back to home')
-  lantern.innerHTML =
-    '<span class="lantern-glow" aria-hidden="true"></span>' +
-    '<svg class="lantern-art" viewBox="0 0 110 106" aria-hidden="true" focusable="false">' +
-    '<defs><radialGradient id="lanternPaper" cx=".5" cy=".78" r=".85"><stop offset="0" style="stop-color: var(--lantern-core)"/><stop offset=".4" style="stop-color: var(--lantern-mid)"/><stop offset="1" style="stop-color: var(--lantern-edge)"/></radialGradient><linearGradient id="lanternShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3d14" stop-opacity=".3"/><stop offset=".3" stop-color="#7a3d14" stop-opacity="0"/><stop offset=".7" stop-color="#7a3d14" stop-opacity="0"/><stop offset="1" stop-color="#7a3d14" stop-opacity=".36"/></linearGradient><radialGradient id="lanternInner" cx=".5" cy=".8" r=".55"><stop offset="0" stop-color="#fff9e3" stop-opacity=".85"/><stop offset="1" stop-color="#fff2c2" stop-opacity="0"/></radialGradient></defs><path class="lantern-flame" d="M55 92 C50 98 51 103 55 105 C59 103 60 98 55 92 Z"/><path class="lantern-core" d="M55 96 C53 99 53.4 102 55 103 C56.6 102 57 99 55 96 Z"/><path class="lantern-body" d="M30 28 H80 C92 36 102 46 104 58 C100 68 92 76 86 82 H24 C18 76 10 68 6 58 C8 46 18 36 30 28 Z"/><path class="lantern-shade" d="M30 28 H80 C92 36 102 46 104 58 C100 68 92 76 86 82 H24 C18 76 10 68 6 58 C8 46 18 36 30 28 Z"/><path class="lantern-inner" d="M30 28 H80 C92 36 102 46 104 58 C100 68 92 76 86 82 H24 C18 76 10 68 6 58 C8 46 18 36 30 28 Z"/><path class="lantern-lozenge" d="M19 52 L24 60 L19 68 L14 60 Z"/><path class="lantern-lozenge" d="M91 52 L96 60 L91 68 L86 60 Z"/><path class="lantern-line" d="M37 28 C30 44 27 62 30 82 M73 28 C80 44 83 62 80 82"/><path class="lantern-frame" d="M30 28 H80 C92 36 102 46 104 58 C100 68 92 76 86 82 H24 C18 76 10 68 6 58 C8 46 18 36 30 28 Z M33 31 C21 38 13 47 11 58 C15 67 21 74 27 79 H83 C89 74 95 67 99 58 C97 47 89 38 77 31 Z" fill-rule="evenodd"/><path class="lantern-frame" d="M55 1.5 L58.5 6.5 L55 11.5 L51.5 6.5 Z M54 11 H56 V16 H54 Z"/><path class="lantern-frame" d="M37 17 Q55 8 73 17 L80 24 H30 Z M28 24 H82 V29 H28 Z"/><path class="lantern-frame" d="M18 81 H92 V87 H18 Z M22 87 H88 L83 95 H27 Z"/><g aria-hidden="true"><path id="lanternLine0" d="M32 65 Q55 69 78 65" fill="none"/><text class="lantern-text" font-size="20" text-anchor="middle"><textPath href="#lanternLine0" startOffset="50%">Home</textPath></text></g>' +
-    '</svg>'
+  lantern.dataset.words = 'Home'
+  window.drawLantern(lantern)
   row.append(lantern)
 
   /* Arriving from Home: the lantern comes in from the left while the words fly in, and settles quickly into its place. */
@@ -240,7 +258,7 @@ window.LanternFlight = (function () {
     lantern.style.visibility = 'hidden'
 
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      const { flyer, start } = window.LanternFlight.makeFlyer(lantern, 0)
+      const { flyer, start } = window.LanternFlight.makeFlyer(lantern)
       const fromX = -(start.left + start.width + 160)
       const fromY = window.innerHeight * .3 - start.top
 
@@ -261,7 +279,7 @@ window.LanternFlight = (function () {
     }))
   }
 
-  /* Back: the lantern flies off to the right and the page streams away behind it. */
+  /* Back: the lantern flies off to the left and the page streams away behind it. */
   lantern.addEventListener('click', event => {
     if (
       flying ||
@@ -276,10 +294,20 @@ window.LanternFlight = (function () {
     event.preventDefault()
     flying = true
     document.documentElement.style.overflowX = 'hidden'
+    /* Clipping the body too stops the departing sheet from widening the page. */
+    document.body.style.overflowX = 'clip'
 
-    const { flyer, start } = window.LanternFlight.makeFlyer(lantern, 0)
+    const { flyer, start } = window.LanternFlight.makeFlyer(lantern)
     /* Only the sheet streams away, so the sky stays put behind it. */
     const sheet = document.querySelector('.about-sheet')
+
+    /* Whatever sits below the screen is cut off first, so there is far less to blur and move. */
+    if (sheet) {
+      const box = sheet.getBoundingClientRect()
+
+      sheet.style.height = `${Math.max(0, Math.min(box.height, window.innerHeight - box.top))}px`
+      sheet.style.overflow = 'hidden'
+    }
 
     /* The mirror of leaving home: one wide loop, then straight out to the left while the page streams away to the right. */
     const line = document.querySelector('.about-page h1')?.getBoundingClientRect()
@@ -295,4 +323,20 @@ window.LanternFlight = (function () {
       window.location.href = lantern.href
     }, flightTime)
   })
+})()
+
+
+/* =========================
+   Resting Animations
+   ========================= */
+
+/* The sky and lantern hold still while they are scrolled out of view. Hidden tabs are already paused by the browser. */
+;(function setupLanternRest() {
+  if (!('IntersectionObserver' in window)) return
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.target.classList.toggle('is-offscreen', !entry.isIntersecting))
+  })
+
+  document.querySelectorAll('.hero-sky, .hero-lantern').forEach(element => observer.observe(element))
 })()

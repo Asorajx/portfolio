@@ -1,0 +1,155 @@
+/* =========================
+   Night Materials
+   ========================= */
+
+/* Dark bronze and warm paper, lit from the flame inside. */
+.hero-lantern {
+  /* Paper, from the lit centre outwards. */
+  --lantern-paper-core: #fff9e4;
+  --lantern-paper-glow: #ffe9b7;
+  --lantern-paper-body: #f5be73;
+  --lantern-paper-shade: #c47936;
+  --lantern-paper-rim: #6f3d21;
+
+  /* Metal of the cap and base, from the lit edge to the far one. */
+  --lantern-metal-highlight: #b18a62;
+  --lantern-metal-lit: #73513b;
+  --lantern-metal-shadow: #392825;
+  --lantern-metal-deep: #241c22;
+  --lantern-metal-reflect: #51372b;
+  --lantern-metal-rim: #9b6c43;
+
+  /* Rim round the paper, left to right. */
+  --lantern-edge-left: #4c3024;
+  --lantern-edge-highlight: #f2c98d;
+  --lantern-edge-mid: #bd8c5a;
+  --lantern-edge-right: #443025;
+
+  /* Fine lines on the frame. */
+  --lantern-outline-brim: #39251e;
+  --lantern-outline-body: #34231f;
+  --lantern-bevel-finial: #91633f;
+  --lantern-bevel-dome: #876040;
+  --lantern-bevel-ledge: #61422d;
+  --lantern-bevel-base: #82583b;
+  --lantern-shine-ribs: #d6ab7c;
+  --lantern-shine-collar: #e9c08a;
+  --lantern-shine-brim: #dbab6c;
+  --lantern-shine-base-top: #f2c88a;
+  --lantern-shine-base-bottom: #b28052;
+  --lantern-glint: #ffebbb;
+  --lantern-crease: #57301d;
+  --lantern-lozenge: #85502e;
+  --lantern-hole: #17151a;
+
+  /* Shading on the paper. */
+  --lantern-side-outer: #392119;
+  --lantern-side-middle: #6e3e24;
+  --lantern-side-inner: #48291d;
+  --lantern-shade-top: #291b19;
+  --lantern-shade-upper: #39261e;
+  --lantern-shade-lower: #39261e;
+  --lantern-shade-bottom: #4b291c;
+  --lantern-shade-top-opacity: .47;
+  --lantern-sides: .75;
+  --lantern-depth: 1;
+
+  /* Surface and words. */
+  --lantern-weave: .55;
+  --lantern-fibres: 0;
+  --lantern-sun: 0;
+  --lantern-ink: #703b22;
+
+  /* Light. */
+  --lantern-brightness: .9;
+  --lantern-tongues: 1;
+  --lantern-spill: .45;
+  --lantern-glow: 1;
+}
+
+.hero-lantern,
+.lantern-ember {
+  --spark-core: #fffce5;
+  --spark-mid: #ffdc8c;
+  --spark-edge: rgba(255, 171, 67, .65);
+  --spark-end: rgba(255, 143, 49, 0);
+}
+
+
+/* =========================
+   Day Materials
+   ========================= */
+
+/* The same shapes become ivory paper and antique brass, lit from the upper left. */
+[data-theme="light"] .hero-lantern {
+  /* Paper, from the lit centre outwards. */
+  --lantern-paper-core: #fffdf3;
+  --lantern-paper-glow: #fff4d8;
+  --lantern-paper-body: #f8e4ba;
+  --lantern-paper-shade: #ebcd94;
+  --lantern-paper-rim: #d2aa6c;
+
+  /* Metal of the cap and base, from the lit edge to the far one. */
+  --lantern-metal-highlight: #fff3c9;
+  --lantern-metal-lit: #dfbc75;
+  --lantern-metal-shadow: #b38b4b;
+  --lantern-metal-deep: #93703b;
+  --lantern-metal-reflect: #bd9654;
+  --lantern-metal-rim: #ebcd8b;
+
+  /* Rim round the paper, left to right. */
+  --lantern-edge-left: #fff1c4;
+  --lantern-edge-highlight: #f7dea0;
+  --lantern-edge-mid: #c59d58;
+  --lantern-edge-right: #99763f;
+
+  /* Fine lines on the frame. */
+  --lantern-outline-brim: #85632f;
+  --lantern-outline-body: #85632f;
+  --lantern-bevel-finial: #9f7c42;
+  --lantern-bevel-dome: #9f7c42;
+  --lantern-bevel-ledge: #9f7c42;
+  --lantern-bevel-base: #9f7c42;
+  --lantern-shine-ribs: #fff0c2;
+  --lantern-shine-collar: #fff0c2;
+  --lantern-shine-brim: #fff0c2;
+  --lantern-shine-base-top: #fff0c2;
+  --lantern-shine-base-bottom: #fff0c2;
+  --lantern-glint: #fffbe9;
+  --lantern-crease: #9c733c;
+  --lantern-lozenge: #b58544;
+  --lantern-hole: #5e4725;
+
+  /* Shading on the paper. */
+  --lantern-side-outer: #b98f52;
+  --lantern-side-middle: #dcbd84;
+  --lantern-side-inner: #a87d45;
+  --lantern-shade-top: #b48a4f;
+  --lantern-shade-upper: #d9bc87;
+  --lantern-shade-lower: #d9bc87;
+  --lantern-shade-bottom: #b18750;
+  --lantern-shade-top-opacity: .72;
+  --lantern-sides: .65;
+  --lantern-depth: .65;
+
+  /* Surface and words. */
+  --lantern-weave: 0;
+  --lantern-fibres: .44;
+  --lantern-sun: 1;
+  --lantern-ink: #6d4119;
+
+  /* Light. */
+  --lantern-brightness: .45;
+  --lantern-tongues: .6;
+  --lantern-spill: .3;
+  --lantern-glow: .33;
+}
+
+/* Deeper orange sparks, so they still show against a bright sky. */
+[data-theme="light"] .hero-lantern,
+[data-theme="light"] .lantern-ember {
+  --spark-core: #ffe09a;
+  --spark-mid: #ffad2f;
+  --spark-edge: rgba(230, 119, 18, .8);
+  --spark-end: rgba(230, 119, 18, 0);
+}

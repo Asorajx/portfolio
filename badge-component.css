@@ -1,0 +1,264 @@
+/* =========================
+   Lighting
+   ========================= */
+
+/* Both finishes are lit from the top left. The themes only change the light. */
+:root {
+  --spec: 255, 255, 255;
+  --spec-power: .62;
+  --dim: rgba(0, 0, 0, 0);
+  --shade: 28, 34, 52;
+  --shadow-power: .72;
+}
+
+[data-theme="dark"] {
+  --spec: 255, 224, 176;
+  --spec-power: .46;
+  --dim: rgba(14, 16, 34, .085);
+  --shade: 0, 0, 0;
+  --shadow-power: 1;
+}
+
+
+/* =========================
+   Shared Badge
+   ========================= */
+
+/* Every measurement follows the size, so the badge scales as one piece. */
+.badge {
+  --s: 54px;
+  --depth: calc(var(--s) * .111);
+  --lip: calc(var(--depth) * .85);
+  --radius: calc(var(--s) * .278);
+  --lift-y: 0px;
+  --lift-z: 0px;
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  transform-style: preserve-3d;
+}
+
+button.badge {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.badge:focus { outline: none; }
+
+.badge:focus-visible {
+  outline: 2px solid var(--badge-focus, var(--accent-deep));
+  outline-offset: calc(var(--s) * .13 + 2px);
+}
+
+.badge .shadow,
+.badge .body,
+.badge .slice,
+.badge .face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.badge .shadow {
+  pointer-events: none;
+  transition: transform 280ms cubic-bezier(.3, 1.35, .5, 1), opacity 220ms ease;
+}
+
+.badge .shadow-contact {
+  inset: calc(var(--s) * .035);
+  box-shadow: 0 0 calc(var(--s) * .07) calc(var(--s) * .025) rgba(var(--shade), .7);
+  background: rgba(var(--shade), .7);
+  opacity: var(--shadow-power);
+  transform: translate3d(calc(var(--s) * .02), calc(var(--lip) + var(--s) * .012), 0);
+}
+
+.badge .shadow-cast {
+  inset: calc(var(--s) * .09);
+  box-shadow: 0 0 calc(var(--s) * .2) calc(var(--s) * .08) rgba(var(--shade), .55);
+  background: rgba(var(--shade), .55);
+  opacity: calc(var(--shadow-power) * .75);
+  transform: translate3d(calc(var(--s) * .07), calc(var(--lip) + var(--s) * .075), 0);
+}
+
+.badge .body {
+  transform: translate3d(0, var(--lift-y), var(--lift-z));
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(.3, 1.35, .5, 1);
+}
+
+/* Stacked slices make the side, with soft upright reflections. */
+.badge .slice {
+  background-image:
+    linear-gradient(var(--dim), var(--dim)),
+    linear-gradient(90deg, transparent 6%, rgba(var(--side-light), var(--side-power)) 16%, transparent 28%, transparent 76%, rgba(var(--side-light), calc(var(--side-power) * .55)) 86%, transparent 95%),
+    linear-gradient(96deg, rgba(255, 255, 255, .2), transparent 28%, transparent 64%, rgba(var(--side-shade), .3));
+  transform: translate3d(0, calc(var(--lip) * (1 - var(--t))), calc(var(--depth) * var(--t)));
+}
+
+/* A clear outline smooths the edges of layers that are tilted in 3D. */
+.badge .slice,
+.badge .face { outline: 1px solid transparent; }
+
+.badge .face {
+  overflow: hidden;
+  isolation: isolate;
+  transform: translate3d(0, 0, var(--depth));
+}
+
+.badge .well,
+.badge .logo,
+.badge .gloss,
+.badge .shine,
+.badge .ambient { position: absolute; }
+
+.badge .well {
+  overflow: hidden;
+  border-radius: calc(var(--s) * .19);
+  background: var(--enamel);
+}
+
+.badge .logo {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The recessed enamel: shaded under the top left edge, lit along the bottom right. */
+.badge .well::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .13), transparent 38%);
+  box-shadow:
+    inset calc(var(--s) * .02) calc(var(--s) * .028) calc(var(--s) * .042) rgba(var(--recess), .43),
+    inset calc(var(--s) * -.01) calc(var(--s) * -.012) calc(var(--s) * .012) rgba(255, 255, 255, .46);
+}
+
+.badge .gloss,
+.badge .ambient {
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.badge .ambient { background: var(--dim); }
+
+/* The moving highlight is larger than the face and only ever shifted. */
+.badge .shine {
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(closest-side, rgba(var(--spec), calc(var(--spec-power) * var(--shine-power))), rgba(var(--spec), calc(var(--spec-power) * var(--shine-power) * .22)) 18%, rgba(var(--spec), calc(var(--spec-power) * .06)) 36%, transparent 48%);
+  opacity: .5;
+  transform: translate3d(-17%, -19%, 0);
+  pointer-events: none;
+  transition: transform 220ms ease-out, opacity 220ms ease;
+}
+
+
+/* =========================
+   Porcelain and Jade Finish
+   ========================= */
+
+.badge-porcelain {
+  --side-light: 235, 250, 241;
+  --side-power: .28;
+  --side-shade: 0, 20, 12;
+  --recess: 44, 32, 14;
+  --shine-power: 1.2;
+}
+
+/* The porcelain sits just inside the jade, leaving a thin green ledge round it. */
+.badge-porcelain .face {
+  inset: calc(var(--s) * .022);
+  border-radius: calc(var(--radius) - var(--s) * .022);
+  background: radial-gradient(135% 125% at 28% 18%, #fffbf0, #f8f0dc 48%, #ebdfc2 82%, #dac9a2);
+  box-shadow:
+    inset calc(var(--s) * .019) calc(var(--s) * .026) calc(var(--s) * .022) #fff,
+    inset calc(var(--s) * -.026) calc(var(--s) * -.036) calc(var(--s) * .044) rgba(122, 98, 56, .45);
+}
+
+/* The inner bevel is two soft walls round the recess. */
+.badge-porcelain .well {
+  inset: calc(var(--s) * .083);
+  box-shadow:
+    calc(var(--s) * -.009) calc(var(--s) * -.013) calc(var(--s) * .017) calc(var(--s) * .008) rgba(124, 100, 60, .46),
+    calc(var(--s) * .013) calc(var(--s) * .018) calc(var(--s) * .01) calc(var(--s) * .012) #fffdf5;
+}
+
+.badge-porcelain .gloss { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='.5'/%3E%3C/filter%3E%3Cg fill='none' stroke='%23fff' stroke-linecap='round' filter='url(%23b)'%3E%3Cpath d='M4.6 34V27C4.6 13 13 4.6 27 4.6H44' stroke-width='2.6'/%3E%3Cpath d='M4.6 50V27C4.6 13 13 4.6 27 4.6H66' stroke-width='1.1' opacity='.7'/%3E%3C/g%3E%3C/svg%3E") center / cover; }
+
+
+/* =========================
+   Celadon Finish
+   ========================= */
+
+.badge-celadon {
+  --side-light: 240, 252, 246;
+  --side-power: .28;
+  --side-shade: 8, 36, 27;
+  --recess: 12, 44, 32;
+  --shine-power: .8;
+}
+
+/* Speckles and a soft tonal cloud in a glaze that pools deeper towards its edges. */
+.badge-celadon .face {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23564a35'%3E%3Ccircle cx='7' cy='31' r='.45' opacity='.55'/%3E%3Ccircle cx='23' cy='5' r='.3' opacity='.5'/%3E%3Ccircle cx='61' cy='6' r='.55' opacity='.35'/%3E%3Ccircle cx='94' cy='47' r='.35' opacity='.5'/%3E%3Ccircle cx='91' cy='81' r='.6' opacity='.4'/%3E%3Ccircle cx='38' cy='95' r='.4' opacity='.45'/%3E%3Ccircle cx='5' cy='73' r='.25' opacity='.6'/%3E%3C/g%3E%3C/svg%3E") center / cover,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.028' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .42 0 0 0 0 .34 1.5 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E") center / cover,
+    radial-gradient(140% 130% at 30% 20%, #c6e0d2, #a4cab7 44%, #85b09d 78%, #719e8c);
+  box-shadow:
+    inset calc(var(--s) * .019) calc(var(--s) * .026) calc(var(--s) * .026) rgba(230, 246, 235, .7),
+    inset calc(var(--s) * -.026) calc(var(--s) * -.036) calc(var(--s) * .044) rgba(22, 64, 49, .5),
+    inset 0 0 calc(var(--s) * .085) calc(var(--s) * .018) rgba(52, 104, 84, .32);
+}
+
+.badge-celadon .well {
+  inset: calc(var(--s) * .105);
+  box-shadow:
+    calc(var(--s) * -.009) calc(var(--s) * -.013) calc(var(--s) * .017) calc(var(--s) * .012) rgba(34, 82, 64, .62),
+    calc(var(--s) * .013) calc(var(--s) * .018) calc(var(--s) * .012) calc(var(--s) * .015) rgba(220, 240, 227, .78);
+}
+
+.badge-celadon .gloss {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='.5'/%3E%3C/filter%3E%3Cg fill='none' stroke='%23fff' stroke-linecap='round' opacity='.66' filter='url(%23b)'%3E%3Cpath d='M4.8 34V27C4.8 13 13 4.8 27 4.8H44' stroke-width='3'/%3E%3Cpath d='M4.8 50V27C4.8 13 13 4.8 27 4.8H66' stroke-width='1.1' opacity='.7'/%3E%3C/g%3E%3C/svg%3E") center / cover,
+    radial-gradient(42% 8% at 62% 97%, rgba(214, 242, 226, .34), transparent 100%);
+}
+
+
+/* =========================
+   States
+   ========================= */
+
+@media (hover: hover) {
+  button.badge:hover { --lift-y: calc(var(--s) * -.085); }
+  button.badge:hover .shadow-contact { opacity: calc(var(--shadow-power) * .3); }
+  button.badge:hover .shadow-cast { transform: translate3d(calc(var(--s) * .13), calc(var(--lip) + var(--s) * .16), 0) scale(1.05); }
+  button.badge:hover .shine { opacity: .9; }
+}
+
+button.badge:focus-visible { --lift-y: calc(var(--s) * -.085); }
+
+/* Pressing sinks the badge into its own side, close to the surface. */
+.badge.badge.is-pressed { --lift-y: calc(var(--lip) * .55); }
+.badge.badge.is-pressed .body { transition-duration: 70ms; }
+.badge.badge.is-pressed .shadow-contact { opacity: var(--shadow-power); transform: translate3d(0, calc(var(--lip) * .8), 0); }
+.badge.badge.is-pressed .shadow-cast { opacity: calc(var(--shadow-power) * .35); transform: translate3d(calc(var(--s) * .02), var(--lip), 0) scale(.96); }
+
+@media (prefers-reduced-motion: reduce) {
+  .badge .shadow,
+  .badge .body,
+  .badge .shine { transition: none; }
+}
