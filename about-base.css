@@ -1,0 +1,67 @@
+/* =========================
+   Shared Base
+   ========================= */
+
+.about-concept {
+  --gold: #8f6f35;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  min-height: 100vh;
+}
+
+[data-theme="dark"] .about-concept { --gold: #cdb277; }
+
+.about-concept main {
+  position: relative;
+  padding: 96px 0 32px;
+}
+
+.about-concept :is(h1, h2, h3, p, ul, ol, dl) { margin: 0; }
+.about-concept :is(ul, ol) { padding: 0; list-style: none; }
+.about-concept button { font: inherit; color: inherit; cursor: pointer; }
+.about-concept :focus-visible { outline: 2px solid var(--magic); outline-offset: 3px; }
+.about-accent { color: var(--magic); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+/* =========================
+   Lantern, Footer and Switcher
+   ========================= */
+
+.about-lantern-spot {
+  position: absolute;
+  z-index: 5;
+  top: 84px;
+  right: clamp(16px, 4vw, 56px);
+}
+
+.about-concept .site-footer {
+  margin-top: 0;
+  padding-bottom: 84px;
+  border-top: 0;
+  background: none;
+}
+
+
+/* =========================
+   Responsive
+   ========================= */
+
+@media (max-width: 680px) {
+  .about-concept main { padding-top: 150px; }
+  .about-lantern-spot { top: 138px; }
+  .about-lantern-spot .about-lantern { --lantern-size: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-concept *,
+  .about-concept *::before,
+  .about-concept *::after { animation: none !important; transition: none !important; }
+}

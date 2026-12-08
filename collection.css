@@ -1,0 +1,203 @@
+/* =========================
+   Home Sections
+   ========================= */
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.closing {
+  display: grid;
+  gap: 8px;
+  width: min(1240px, 100% - 2 * clamp(18px, 5vw, 64px));
+  margin: 0 auto;
+}
+
+.closing h2 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(44px, 7vw, 104px);
+  font-weight: 600;
+  line-height: .96;
+}
+
+.skip-link:focus-visible { z-index: 120; }
+
+
+/* =========================
+   Collection
+   ========================= */
+
+.collection {
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding: clamp(56px, 8vh, 96px) 0 clamp(48px, 7vh, 88px);
+}
+
+.collection-head,
+.pieces {
+  width: min(1360px, 100% - 2 * clamp(18px, 3.5vw, 56px));
+  margin-inline: auto;
+}
+
+.collection-head h2 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(32px, 4.6vw, 66px);
+  font-weight: 600;
+  line-height: .98;
+  text-wrap: balance;
+}
+
+.pieces {
+  position: relative;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 164px), 1fr));
+  list-style: none;
+  perspective: 900px;
+}
+
+.pieces li { display: flex; }
+
+@media (min-width: 1100px) {
+  .pieces { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+
+
+/* =========================
+   Object
+   ========================= */
+
+/* Each style sets --text, --soft, --kicker and --rule, then styles the shape. */
+.piece {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 30%;
+  --gold: 232, 205, 150;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transform: translateY(var(--lift, 0px)) rotateX(var(--rx)) rotateY(var(--ry));
+}
+
+.piece:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+
+.piece-shape {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.piece-art {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 116px;
+}
+
+.piece-art .badge { transition: transform 260ms cubic-bezier(.2, .8, .2, 1); }
+.piece:hover .badge,
+.piece:focus-visible .badge { transform: translateY(-3px) scale(1.06); }
+
+.piece-label {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: auto;
+}
+
+.piece-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(22px, 1.9vw, 27px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.piece-type {
+  margin-top: 6px;
+  color: var(--kicker);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.piece-summary {
+  margin: 11px 0 14px;
+  color: var(--soft);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.piece-foot {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 11px;
+  border-top: 1px solid var(--rule);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.piece-foot svg { width: 24px; height: 12px; fill: none; stroke: currentcolor; stroke-width: 1.4; }
+
+
+/* =========================
+   Celestial Insignia
+   ========================= */
+
+/* Mosaic and Tenax carry a slowly turning ring of stars and a soft glow. */
+.piece.is-star .piece-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 150px;
+  height: 150px;
+  margin: auto;
+  background: radial-gradient(circle, rgba(var(--gold), .5), transparent 66%);
+  animation: glow 4.8s ease-in-out infinite;
+}
+
+@keyframes turn { to { transform: rotate(360deg); } }
+
+@keyframes glow {
+  0%, 100% { opacity: .55; transform: scale(.94); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+
+/* =========================
+   Responsive
+   ========================= */
+
+@media (max-width: 600px) {
+  .collection { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece,
+  .piece-art .badge { transition: none; }
+}

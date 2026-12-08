@@ -1,0 +1,88 @@
+/* =========================
+   Contact Circle
+   ========================= */
+
+/* The collection ends with its row, and its lower tint fades out before the edge, so the circle follows on. */
+#work.collection {
+  min-height: 0;
+  padding-bottom: 0;
+  /* The bottom of the sky carries on and fades into the page. */
+  --dusk: clamp(220px, 40vh, 420px);
+  background:
+    linear-gradient(var(--sky-bottom), color-mix(in srgb, var(--sky-bottom) 70%, transparent) calc(var(--dusk) * .28), color-mix(in srgb, var(--sky-bottom) 28%, transparent) calc(var(--dusk) * .62), transparent var(--dusk)),
+    radial-gradient(60% 50% at 12% 0%, var(--atmos-a), transparent 70%),
+    radial-gradient(50% 45% at 92% 65%, var(--atmos-b), transparent 70%),
+    var(--paper);
+}
+
+/* A small label, the circle, then the email and form button, all centred. */
+.closing { justify-items: center; padding: 0 0 64px; border-top: 0; }
+.closing h2.eyebrow { font: 700 12px/1.5 "DM Sans", sans-serif; }
+.closing .contact-form-button { width: auto; color: var(--magic); }
+
+/* The day colour is plum and the night colour is sage, both taken from the theme. */
+.astral {
+  --line: var(--magic);
+  --outer: var(--magic);
+  --arc: var(--magic);
+  --inner: var(--magic);
+  --halo: var(--magic);
+  --coreline: var(--magic);
+  --core: var(--paper);
+  --rim: var(--magic);
+  --bright: color-mix(in srgb, var(--magic) 70%, var(--ink));
+  --sigil: color-mix(in srgb, var(--magic) 78%, var(--ink));
+  --icon: color-mix(in srgb, var(--magic) 62%, var(--ink));
+  --nodefill: color-mix(in srgb, var(--magic) 8%, var(--paper));
+  --glow: .1;
+  width: min(100%, 480px);
+  margin: -24px auto -44px;
+  color: var(--icon);
+}
+
+[data-theme="dark"] .astral { --glow: .8; }
+
+.astral svg { display: block; width: 100%; overflow: visible; }
+
+.astral .outer,
+.astral .orbit,
+.astral .arc,
+.astral .inner,
+.astral .energy,
+.astral .coreSymbol { transform-origin: 200px 200px; transform-box: view-box; }
+
+.astral .outer { transform: scale(.245); transition: transform 1.05s cubic-bezier(.22, .72, .22, 1); }
+.astral.open .outer { transform: scale(1); }
+.astral .orbit { transform: rotate(var(--start)) scale(.22); opacity: .38; transition: transform 1.2s cubic-bezier(.2, .72, .25, 1), opacity .8s; }
+.astral.open .orbit { transform: rotate(0deg) scale(1); opacity: .85; }
+.astral .arc { transform: rotate(var(--turn)) scale(.17); opacity: .12; transition: transform 1.25s cubic-bezier(.2, .72, .25, 1), opacity .9s; }
+.astral.open .arc { transform: rotate(0deg) scale(1); opacity: .65; }
+.astral .inner { transform: rotate(-120deg) scale(.57); opacity: .4; transition: transform 1.15s cubic-bezier(.2, .72, .25, 1), opacity .8s; }
+.astral.open .inner { transform: rotate(0deg) scale(1); opacity: .8; }
+.astral .energy { transform: scale(.24) rotate(-150deg); opacity: 0; transition: transform 1.05s cubic-bezier(.2, .72, .25, 1), opacity .45s; }
+.astral.open .energy { transform: scale(1) rotate(0deg); opacity: .8; }
+.astral .glow { opacity: var(--glow); }
+
+.astral .core { cursor: pointer; outline: none; touch-action: manipulation; }
+.astral .core:focus-visible .coreRim { stroke: var(--ink); stroke-width: 2.5; }
+.astral .coreSymbol { transition: transform 1.05s cubic-bezier(.2, .72, .25, 1); }
+.astral.open .coreSymbol { transform: rotate(180deg); }
+
+.astral .node { transform: translate(var(--dx), var(--dy)); opacity: 0; pointer-events: none; transition: transform .95s cubic-bezier(.2, .72, .25, 1), opacity .35s; cursor: pointer; outline: none; }
+
+/* The links only take clicks once they have left the centre, so a quick click still reaches the centre mark. */
+/* shortcut: older browsers ignore the delay, use a timed class if they need it. */
+.astral.open .node { transform: translate(0, 0); opacity: 1; pointer-events: auto; transition: transform .95s cubic-bezier(.2, .72, .25, 1) .18s, opacity .35s .18s, pointer-events 0s .7s; transition-behavior: allow-discrete; }
+.astral .nodeBody { transform: scale(.2); transition: transform .65s cubic-bezier(.2, .75, .25, 1); }
+.astral.open .nodeBody { transform: scale(1); transition-delay: .4s; }
+.astral .surface { fill: var(--nodefill); stroke: var(--magic); transition: fill .25s, stroke .25s; }
+.astral .node:hover .surface,
+.astral .node:focus-visible .surface { fill: color-mix(in srgb, var(--magic) 24%, var(--paper)); stroke: var(--icon); stroke-width: 1.8; }
+.astral .node { color: var(--icon); }
+.astral .nodeLabel { fill: currentcolor; font-size: 11px; opacity: 0; transition: opacity .2s; }
+.astral .node:hover .nodeLabel,
+.astral .node:focus-visible .nodeLabel { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .astral * { transition: none !important; }
+}

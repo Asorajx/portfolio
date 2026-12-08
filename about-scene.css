@@ -1,0 +1,130 @@
+/* =========================
+   First Screen
+   ========================= */
+
+.hero { position: relative; }
+.concept-screens .person { transition: opacity .6s; }
+
+@media (min-width: 1000px) {
+  .hero { background: linear-gradient(transparent 30%, var(--sky) 76%, transparent); }
+  .hero .panel { position: relative; z-index: 1; padding: 0; }
+  .hero .intro { grid-template-columns: 1fr 1fr; align-items: center; padding-top: 92px; }
+  .hero .education { padding-top: 20px; }
+  .hero .timeline { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 56px; }
+  .hero .holder { position: absolute; inset: 0; pointer-events: none; }
+}
+
+@media (min-width: 1000px) and (max-height: 780px) {
+  .hero .bio { gap: 8px; font-size: 14px; line-height: 1.5; }
+  .hero .education { padding-top: 12px; }
+  .hero .panel h2 { margin-bottom: 10px; }
+}
+
+
+/* =========================
+   Lantern
+   ========================= */
+
+/* Above The Heading On Narrow Screens */
+#stage > .about-lantern-spot { position: static; }
+.about-lantern-spot + .hero .intro { padding-top: 0; }
+
+/* In The Sky On Wide Screens */
+.hero .about-lantern-spot { position: absolute; z-index: 2; left: clamp(24px, 5vw, 72px); width: auto; min-height: 0; margin: 0; padding: 0; }
+
+
+/* =========================
+   Skills Heading
+   ========================= */
+
+/* Centred Under The Glass */
+.concept-screens .skills:not(.is-below) h2 { top: calc(var(--s) * 270px + 18px); color: inherit; text-shadow: none; }
+
+
+/* =========================
+   Skill Pills
+   ========================= */
+
+.concept-screens .skills li { position: relative; }
+.concept-screens .skills .pill { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 14px; border-color: transparent; background: color-mix(in srgb, var(--accent) 7%, var(--surface)); box-shadow: none; }
+
+/* Skills Used In Projects */
+.concept-screens .skills button.pill { padding-right: 5px; border-color: color-mix(in srgb, var(--accent) 42%, transparent); background: var(--surface); box-shadow: 0 2px 8px rgba(0, 0, 0, .08); transition: translate .2s, box-shadow .2s, border-color .2s; }
+.concept-screens .skills button.pill::after { content: none; }
+.skills .pill b { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--button-accent); color: var(--paper); font-size: 11.5px; font-weight: 700; }
+.concept-screens .skills li:is(:hover, .is-open) button.pill { border-color: var(--accent); background: var(--surface); box-shadow: 0 6px 16px rgba(0, 0, 0, .16); translate: 0 -2px; }
+
+/* Project Card */
+.skills .card { position: absolute; top: calc(100% + 6px); left: 50%; z-index: 20; display: grid; gap: 2px; width: max-content; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: 0 12px 28px rgba(0, 0, 0, .2); font-size: 13px; font-weight: 600; text-align: left; visibility: hidden; opacity: 0; translate: calc(-50% + var(--shift, 0px)) -4px; transition: opacity .18s, translate .18s, visibility .18s; }
+.skills .card::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 10px; }
+.skills .card a { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 12px 4px 6px; border-radius: 8px; }
+.skills .card a:hover { background: color-mix(in srgb, var(--accent) 13%, transparent); }
+.skills .card img { width: 24px; height: 24px; object-fit: contain; }
+.skills li.is-open .card { visibility: visible; opacity: 1; translate: calc(-50% + var(--shift, 0px)) 0; }
+
+@media (hover: hover) {
+  .skills li:hover:not(.is-shut) .card { visibility: visible; opacity: 1; translate: calc(-50% + var(--shift, 0px)) 0; }
+}
+
+/* Side Groups Stay Out Of The First Screen */
+.concept-screens .skills.has-sides .group:is(:first-of-type, :last-of-type) { transition: opacity .4s; }
+.concept-screens .skills.has-sides:not(.is-dived) .group:is(:first-of-type, :last-of-type):not(:focus-within) { opacity: 0; pointer-events: none; }
+
+
+/* =========================
+   Coursework
+   ========================= */
+
+/* Close Under The Skills */
+.concept-screens .skills:not(.is-below) + .more { margin-top: -48px; }
+.concept-screens .more .panel:first-child { padding-top: 8px; }
+.concept-screens .courses h3 { font-style: normal; }
+
+/* Course Rows */
+.courses ul { display: grid; grid-auto-rows: 1fr; column-gap: 24px; }
+.courses li { display: grid; min-height: 84px; overflow: hidden; border-top: 1px solid var(--line); cursor: pointer; }
+.courses li > * { grid-area: 1 / 1; }
+.courses li > button { padding: 8px 14px; border: 0; background: none; color: inherit; font: 700 18px/1.2 var(--serif); text-align: left; }
+.courses .band { display: grid; align-content: center; gap: 2px; padding: 10px 14px; background: var(--button-accent); color: var(--paper); font-size: 12.5px; line-height: 1.4; pointer-events: none; translate: 0 101%; transition: translate .42s cubic-bezier(.22, 1, .36, 1); }
+.courses .band b { font: 700 15px/1.2 var(--serif); }
+.courses li[data-from="top"] .band { translate: 0 -101%; }
+.courses li:is(.is-open, :has(:focus-visible)) .band { translate: 0 0; }
+
+@media (hover: hover) {
+  .courses li:hover:not(.is-shut) .band { translate: 0 0; }
+}
+
+/* Touch Open Mark */
+@media (hover: none) {
+  .courses li > button { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .courses li > button::after { content: "+"; color: var(--muted); font-size: 22px; font-weight: 400; line-height: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .courses .band { transition: none; }
+}
+
+@media (min-width: 560px) {
+  .courses > div:first-of-type ul { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 860px) {
+  .courses { display: grid; grid-template-columns: 2fr 1fr; align-content: start; column-gap: 24px; }
+  .courses h2 { grid-column: 1 / -1; }
+  .courses > div + div { margin-top: 0; }
+}
+
+
+/* =========================
+   One Scroll To The Sea
+   ========================= */
+
+/* Touch Stops: the top, the sea, then free scrolling below */
+#stage { position: relative; }
+.dive { position: absolute; left: 0; bottom: 0; width: 1px; pointer-events: none; }
+
+@media (min-width: 1000px) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  html.is-snapping { scroll-snap-type: y mandatory; }
+  html.is-snapping :is(.hero, .dive) { scroll-snap-align: start; }
+  html.is-snapping .site-footer { scroll-snap-align: end; }
+}

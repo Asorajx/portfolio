@@ -1,0 +1,235 @@
+/* =========================
+   Variables
+   ========================= */
+
+:root {
+  --grain: none;
+  --header: 114px;
+  --pigment: #1b1d19;
+  --reflect: 236, 244, 255;
+  --reflect-power: .9;
+  --record: #fbf9f3;
+  --emboss-floor: rgba(112, 94, 70, .11);
+  --emboss-shade: rgba(84, 66, 46, .6);
+  --emboss-light: #ffffff;
+}
+
+/* Night Colours */
+[data-theme="dark"] {
+  --pigment: #eadcbc;
+  --reflect: 255, 222, 176;
+  --reflect-power: .6;
+  --record: #1a1b1d;
+  --emboss-floor: rgba(255, 238, 208, .07);
+  --emboss-shade: rgba(0, 0, 0, .66);
+  --emboss-light: rgba(255, 238, 208, .3);
+  --badge-focus: #f4ead6;
+}
+
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+/* =========================
+   Dock
+   ========================= */
+
+.dock-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  height: var(--header);
+  pointer-events: none;
+  transition: transform 320ms cubic-bezier(.4, 0, .2, 1), visibility 320ms;
+}
+
+/* Page Fade */
+.dock-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -16px;
+  background: linear-gradient(var(--paper) 70%, color-mix(in srgb, var(--paper) 82%, transparent) 84%, transparent);
+}
+
+.dock-header.is-retracted {
+  visibility: hidden;
+  transform: translateY(-120%);
+}
+
+.dock {
+  position: relative;
+  width: min(480px, 100% - 12px);
+  height: 100%;
+  margin: 0 auto;
+  pointer-events: auto;
+}
+
+.scroller {
+  position: absolute;
+  inset: 0 0 -20px;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+  user-select: none;
+}
+
+.scroller::-webkit-scrollbar { display: none; }
+.scroller.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+
+/* Custom Orbit */
+.scroller.is-orbit { overflow: hidden; touch-action: pan-y; }
+
+.rail {
+  position: relative;
+  height: 100%;
+}
+
+/* Sticky Stage */
+.stage {
+  position: sticky;
+  left: 0;
+  width: var(--dock-width);
+  height: 100%;
+}
+
+.snap {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
+}
+
+/* Dock Badge */
+.stage .badge {
+  position: absolute;
+  top: 16px;
+  left: calc(50% - 22px);
+}
+
+/* Script-Driven Motion */
+.stage button.badge:hover,
+.stage button.badge:focus-visible { --lift-y: 0px; }
+.stage .badge:focus-visible { outline-offset: 2px; }
+.stage .badge .shine { transition: opacity 220ms ease; }
+.stage .badge .shadow { transition: opacity 220ms ease; }
+
+.stage button.badge:not(.is-pressed):hover .shadow-cast { opacity: calc(var(--shadow-power) * .75); transform: translate3d(calc(var(--s) * .07), calc(var(--lip) + var(--s) * .075), 0); }
+.stage button.badge:not(.is-pressed):hover .shadow-contact { opacity: var(--shadow-power); }
+
+/* Handwritten Name */
+.wordmark {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform-origin: 50% 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Selected Dot */
+.seal {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage .badge.is-current:not(.is-named) .seal { opacity: 1; }
+
+/* Press Shadow */
+.bloom {
+  position: absolute;
+  inset: 12% -8% -22%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(var(--shade), .75), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Bookmark */
+.bookmark {
+  position: fixed;
+  top: 0;
+  right: 12px;
+  z-index: 11;
+  width: 44px;
+  height: 56px;
+  padding: 0 0 8px;
+  border: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .14), transparent 30%, transparent 70%, rgba(0, 0, 0, .2)), var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  color: var(--paper);
+  cursor: pointer;
+  visibility: hidden;
+  transform: translateY(-100%);
+  transition: transform 300ms ease, visibility 300ms;
+}
+
+.bookmark.is-shown { visibility: visible; transform: none; }
+.bookmark:focus-visible { clip-path: none; outline: 2px solid var(--accent-deep); }
+
+
+/* =========================
+   Optical Light
+   ========================= */
+
+.caustic,
+.pool,
+.rim {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.caustic { inset: -20% -70%; }
+
+/* Porcelain Light */
+.badge-porcelain .caustic {
+  background: radial-gradient(34% 80% at 50% 94%, transparent 62%, rgba(255, 214, 150, .34) 76%, rgba(255, 252, 240, .7) 84%, rgba(255, 214, 150, .2) 91%, transparent);
+}
+
+/* Celadon Light */
+.badge-celadon .caustic {
+  background:
+    radial-gradient(38% 84% at 46% 96%, transparent 56%, rgba(160, 240, 214, .3) 72%, rgba(232, 255, 246, .48) 83%, transparent),
+    radial-gradient(24% 52% at 57% 98%, transparent 50%, rgba(178, 242, 222, .36) 78%, transparent);
+}
+
+/* Edge Reflection */
+.rim {
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset -1.5px -.5px 1.5px rgba(var(--reflect), .95), inset -5px 0 7px -3px rgba(var(--reflect), .5);
+}
+
+.badge-celadon .rim {
+  box-shadow: inset -1.5px -.5px 1.5px rgba(216, 255, 238, .8), inset -7px 0 9px -3px rgba(168, 232, 208, .55);
+}
+
+/* Reflected Light */
+.pool {
+  inset: 78% -10% -34%;
+  z-index: -1;
+  border-radius: 50%;
+}
+
+.badge-porcelain .pool { background: radial-gradient(closest-side, rgba(70, 180, 126, .38), transparent); }
+.badge-celadon .pool { background: radial-gradient(closest-side, rgba(140, 214, 190, .36), transparent); }
+

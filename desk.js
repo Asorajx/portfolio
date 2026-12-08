@@ -248,7 +248,7 @@
     })
     badge.addEventListener('blur', deactivate)
     badge.addEventListener('click', () => {
-      /* First tap previews, second tap opens through the existing cabinet. */
+      /* First tap previews, second tap opens the project. */
       if (lastPointer === 'touch' && active !== index) {
         activate(index)
         return

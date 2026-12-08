@@ -298,8 +298,8 @@ window.LanternFlight = (function () {
     document.body.style.overflowX = 'clip'
 
     const { flyer, start } = window.LanternFlight.makeFlyer(lantern)
-    /* Only the sheet streams away, so the sky stays put behind it. */
-    const sheet = document.querySelector('.about-sheet')
+    /* Only the page content streams away. */
+    const sheet = document.getElementById('stage')
 
     /* Whatever sits below the screen is cut off first, so there is far less to blur and move. */
     if (sheet) {
@@ -310,7 +310,7 @@ window.LanternFlight = (function () {
     }
 
     /* The mirror of leaving home: one wide loop, then straight out to the left while the page streams away to the right. */
-    const line = document.querySelector('.about-page h1')?.getBoundingClientRect()
+    const line = document.querySelector('.intro h1')?.getBoundingClientRect()
 
     window.LanternFlight.flyLoop(flyer, start, -1, flightTime, line ? line.top + line.height / 2 : window.innerHeight * .3)
     if (sheet) window.LanternFlight.streamContent([sheet], -1, flightTime, .5)

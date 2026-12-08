@@ -1,0 +1,452 @@
+/* =========================
+   Theme Properties
+   ========================= */
+
+/* Registered so colours can change smoothly when the theme changes. */
+@property --surface-top { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --surface-bottom { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --art-wash { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --base-wash { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --text { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --soft { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --kicker { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --rule { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --m-dark { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --m-mid { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --m-light { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --hi { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --lo { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --pit-a { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --pit-b { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --pit-shade { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --pit-light { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --rim-light { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --rim-shade { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --gold-c { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --tshadow { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --atmos-a { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --atmos-b { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --halo { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+
+@property --liq-top { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --liq-mid { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --liq-bot { syntax: "<color>"; inherits: true; initial-value: #000; }
+
+@property --orbit-a { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --orbit-b { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --engrave { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --base-top { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --base-bottom { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --pig-top { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --pig-bottom { syntax: "<color>"; inherits: true; initial-value: #000; }
+/* =========================
+   Day and Night
+   ========================= */
+
+/* The plaque is built from separate layers: a base material, a layer of pigment, the lighting, and a very fine grain. */
+
+/* Day: ivory porcelain tinted with each project's colour, soft light from the upper left, champagne bronze trim. */
+.piece {
+  --base-top: #f5f0e3;
+  --base-bottom: #e6dfcd;
+  --pig-top: color-mix(in srgb, var(--tone) 14%, transparent);
+  --pig-bottom: color-mix(in srgb, var(--tone) 34%, transparent);
+  --liq-top: oklch(from var(--tone) calc(l * .96) calc(c * 1.3) h);
+  --liq-mid: oklch(from var(--tone) calc(l * .84) calc(c * 1.35) h);
+  --liq-bot: oklch(from var(--tone) calc(l * .72) calc(c * 1.25) h);
+  --m-dark: #8f7447;
+  --m-mid: #c3a56f;
+  --m-light: #efe0b8;
+  --hi: rgba(255, 255, 255, .95);
+  --lo: rgba(104, 84, 50, .34);
+  --pit-shade: rgba(88, 68, 38, .42);
+  --pit-light: rgba(255, 255, 255, .6);
+  --rim-light: rgba(255, 255, 255, .55);
+  --rim-shade: rgba(110, 88, 52, .3);
+  --gold-c: #7d5e2c;
+  --engrave: rgba(255, 255, 255, .75);
+  --orbit-a: #6a4f26;
+  --orbit-b: #94753f;
+  --text: #26231f;
+  --soft: #4b453b;
+  --kicker: color-mix(in srgb, var(--tone) 88%, #000);
+  --rule: rgba(110, 88, 52, .28);
+  --tshadow: transparent;
+  --shadow: drop-shadow(2px 5px 5px rgba(78, 58, 28, .16));
+  --tm: 500ms;
+}
+
+/* Night: deep coloured lacquer over a dark base, cool light, muted gold trim. */
+[data-theme="dark"] .piece {
+  --base-top: #17181c;
+  --base-bottom: #0b0b0e;
+  --pig-top: color-mix(in srgb, var(--tone) 62%, #06060a 30%);
+  --pig-bottom: color-mix(in srgb, var(--tone) 48%, #06060a 44%);
+  --liq-top: oklch(from var(--tone) calc(l * 1.02) calc(c * 1.3) h);
+  --liq-mid: oklch(from var(--tone) calc(l * .92) calc(c * 1.35) h);
+  --liq-bot: oklch(from var(--tone) calc(l * .8) calc(c * 1.25) h);
+  --m-dark: #5a4727;
+  --m-mid: #a68b57;
+  --m-light: #d8c28d;
+  --hi: rgba(190, 210, 255, .22);
+  --lo: rgba(0, 0, 0, .62);
+  --pit-shade: rgba(0, 0, 0, .5);
+  --pit-light: rgba(170, 190, 255, .08);
+  --rim-light: rgba(170, 190, 255, .1);
+  --rim-shade: rgba(0, 0, 0, .2);
+  --gold-c: #cdb27a;
+  --engrave: rgba(0, 0, 0, .5);
+  --orbit-a: #a68b57;
+  --orbit-b: #cdb27a;
+  --text: #fbf6ea;
+  --soft: rgba(251, 246, 234, .92);
+  --kicker: color-mix(in srgb, var(--tone) 22%, #fff);
+  --rule: rgba(251, 246, 234, .3);
+  --tshadow: rgba(0, 0, 0, .3);
+  --shadow: drop-shadow(3px 7px 7px rgba(0, 0, 0, .5));
+}
+
+/* By day the text turns light once the liquid covers it. */
+:root:not([data-theme="dark"]) .piece:hover,
+:root:not([data-theme="dark"]) .piece:focus-visible,
+:root:not([data-theme="dark"]) .piece.is-chosen {
+  --text: #fbf6ea;
+  --soft: rgba(251, 246, 234, .94);
+  --kicker: color-mix(in srgb, var(--tone) 18%, #fff);
+  --rule: rgba(251, 246, 234, .34);
+  --tshadow: rgba(0, 0, 0, .32);
+}
+
+.piece:hover,
+.piece:focus-visible,
+.piece.is-chosen { --tm: 300ms; }
+
+/* =========================
+   Plaque
+   ========================= */
+
+.piece {
+  --fill: 0;
+  min-height: 386px;
+  filter: var(--shadow);
+  transition:
+    transform var(--tm) cubic-bezier(.2, .8, .25, 1),
+    filter 600ms ease,
+    --base-top 600ms, --base-bottom 600ms, --pig-top 600ms, --pig-bottom 600ms,
+    --liq-top 600ms, --liq-mid 600ms, --liq-bot 600ms,
+    --m-dark 600ms, --m-mid 600ms, --m-light 600ms, --hi 600ms, --lo 600ms,
+    --pit-shade 600ms, --pit-light 600ms, --rim-light 600ms, --rim-shade 600ms,
+    --gold-c 600ms, --engrave 600ms, --orbit-a 600ms, --orbit-b 600ms,
+    --text 300ms 60ms, --soft 300ms 60ms, --kicker 300ms 60ms, --rule 300ms 60ms, --tshadow 300ms 60ms;
+}
+
+/* Text takes a moment to change, so it turns light as the liquid reaches it. */
+.piece:hover,
+.piece:focus-visible,
+.piece.is-chosen {
+  transition:
+    transform var(--tm) cubic-bezier(.2, .8, .25, 1),
+    filter 600ms ease,
+    --base-top 600ms, --base-bottom 600ms, --pig-top 600ms, --pig-bottom 600ms,
+    --liq-top 600ms, --liq-mid 600ms, --liq-bot 600ms,
+    --m-dark 600ms, --m-mid 600ms, --m-light 600ms, --hi 600ms, --lo 600ms,
+    --pit-shade 600ms, --pit-light 600ms, --rim-light 600ms, --rim-shade 600ms,
+    --gold-c 600ms, --engrave 600ms, --orbit-a 600ms, --orbit-b 600ms,
+    --text 300ms 340ms, --soft 300ms 340ms, --kicker 300ms 340ms, --rule 300ms 340ms, --tshadow 300ms 340ms;
+}
+
+.piece:hover,
+.piece:focus-visible {
+  --lift: -6px;
+  --fill: .62;
+}
+
+.piece.is-chosen {
+  --fill: 1;
+  --lift: -6px;
+}
+
+/* Layer one: the base material. */
+.piece-shape {
+  padding: 34px 16px 18px;
+  overflow: hidden;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+  background: linear-gradient(var(--base-top), var(--base-bottom));
+}
+
+/* Layer two: the project pigment, as a translucent resin over the base. */
+.piece-pigment {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--pig-top), var(--pig-bottom));
+}
+
+/* The metal trim. It reflects light in bands instead of glowing. */
+.piece-shape::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 7px;
+  padding: 1.5px;
+  background: linear-gradient(115deg, var(--m-dark), var(--m-mid) 16%, var(--m-light) 28%, var(--m-mid) 40%, var(--m-dark) 56%, var(--m-mid) 72%, var(--m-light) 84%, var(--m-dark)) 60% 0 / 220% 100%;
+  opacity: .62;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 400ms ease, background-position 750ms ease, filter 400ms ease;
+  pointer-events: none;
+}
+
+.piece:hover .piece-shape::before,
+.piece:focus-visible .piece-shape::before { opacity: 1; filter: brightness(1.25); background-position: 10% 0; }
+
+/* Layers three and four: soft light from the upper left with bevelled edges, and a very faint grain. Both sit above the liquid. */
+.piece-shape::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 55% at 20% 0%, color-mix(in srgb, var(--hi) 34%, transparent), transparent 62%),
+    linear-gradient(155deg, color-mix(in srgb, var(--hi) 40%, transparent), transparent 34%);
+  box-shadow:
+    inset 1.5px 1.5px 0 var(--hi),
+    inset -1.5px -1.5px 0 var(--lo),
+    inset 14px 14px 26px -18px var(--hi),
+    inset -16px -18px 30px -20px var(--lo);
+  pointer-events: none;
+}
+
+.piece-label { text-shadow: 0 1px 8px var(--tshadow); }
+.piece-title { color: var(--text); }
+.piece-foot { color: var(--soft); }
+.piece-summary { min-height: calc(13px * 1.45 * 5); }
+
+
+/* =========================
+   Badge Socket
+   ========================= */
+
+/* The badge sits in a mount that matches its visible size: 72px wide and 78.5px tall, which includes the ceramic's side thickness. The mount is centred in the recess with an even 5px of clearance. */
+.piece-socket {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  width: fit-content;
+  height: fit-content;
+  margin: auto;
+  padding: 5px;
+  border-radius: 25px;
+  box-shadow:
+    inset 1.5px 2px 5px var(--pit-shade),
+    inset -1px -1px 2px var(--pit-light),
+    .5px .5px 0 var(--rim-light),
+    -.5px -.5px 0 var(--rim-shade);
+  translate: 0 4px;
+}
+
+.piece-mount {
+  position: relative;
+  width: 72px;
+  height: 78.5px;
+}
+
+/* The badge stays put. Only the plaque moves. */
+.piece .piece-art .badge,
+.piece:hover .piece-art .badge,
+.piece:focus-visible .piece-art .badge,
+.piece.is-chosen .piece-art .badge {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform: none;
+  transition: none;
+}
+
+/* One soft shine across the badge face each time the plaque is hovered. */
+.piece-shine {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .42) 50%, transparent 62%) 130% 0 / 300% 100% no-repeat;
+  pointer-events: none;
+}
+
+.piece:hover .piece-shine,
+.piece:focus-visible .piece-shine {
+  background-position: -30% 0;
+  transition: background-position 650ms cubic-bezier(.4, 0, .3, 1) 100ms;
+}
+
+/* =========================
+   Liquid
+   ========================= */
+
+/* Hidden at rest. On hover one tall layer slides up from below, so it can stop and turn back at any point. */
+.piece-liquid {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  transform: translateY(calc((1 - var(--fill)) * (100% + 16px)));
+  background:
+    linear-gradient(rgba(255, 255, 255, .22), transparent 26px),
+    linear-gradient(90deg, rgba(0, 0, 0, .2), transparent 20%, transparent 80%, rgba(0, 0, 0, .2)),
+    linear-gradient(var(--liq-top) 0, color-mix(in srgb, var(--liq-mid) 90%, transparent) 24%, var(--liq-mid) 52%, var(--liq-bot) 100%);
+  transition: transform 520ms cubic-bezier(.45, 0, .3, 1);
+  will-change: transform;
+}
+
+.piece:hover .piece-liquid,
+.piece:focus-visible .piece-liquid { transition: transform 650ms cubic-bezier(.25, .7, .3, 1) 150ms; }
+.piece.is-chosen .piece-liquid { transition: transform 420ms cubic-bezier(.4, 0, .2, 1); }
+
+/* Two soft waves with a thin bright line along the front one. They move only while the liquid is showing. */
+.piece-wave {
+  position: absolute;
+  top: -9px;
+  left: 0;
+  width: 200%;
+  height: 10px;
+  fill: var(--liq-top);
+  fill-opacity: .9;
+  animation: ripple 8s linear infinite paused;
+}
+
+.piece-wave-back { top: -13px; fill-opacity: .45; animation-duration: 14s; animation-direction: reverse; }
+.wave-crest { fill: none; stroke: rgba(255, 255, 255, .62); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+.piece:hover .piece-wave,
+.piece:focus-visible .piece-wave,
+.piece.is-chosen .piece-wave,
+.piece:hover .piece-wave-back,
+.piece:focus-visible .piece-wave-back,
+.piece.is-chosen .piece-wave-back { animation-play-state: running; }
+
+@keyframes ripple { to { transform: translateX(-50%); } }
+
+/* =========================
+   Featured
+   ========================= */
+
+/* Mosaic and Tenax: a thin tilted orbit, two short dotted arcs and one small star, engraved like metal with no glow. It turns a little about the badge when the plaque is hovered. */
+.piece-orbit {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 160px;
+  height: 160px;
+  translate: -50% calc(-50% + 4px);
+  fill: none;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 0 var(--engrave));
+  pointer-events: none;
+  transition: rotate 1000ms cubic-bezier(.3, .7, .2, 1);
+}
+
+.piece:hover .piece-orbit,
+.piece:focus-visible .piece-orbit,
+.piece.is-chosen .piece-orbit { rotate: 20deg; }
+
+.orbit-a { stop-color: var(--orbit-a); }
+.orbit-b { stop-color: var(--orbit-b); }
+.orbit-line { stroke-width: 1; }
+.orbit-dots { stroke-width: 1.8; stroke-dasharray: .1 4.4; }
+.orbit-star { stroke: none; }
+
+.piece-flag {
+  position: absolute;
+  z-index: 1;
+  top: 11px;
+  left: 0;
+  right: 0;
+  color: var(--gold-c);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+/* =========================
+   Row
+   ========================= */
+
+/* One row that scrolls sideways only when it has to. Vertical scrolling is left alone. */
+.collection {
+  --atmos-a: rgba(222, 200, 160, .26);
+  --atmos-b: rgba(156, 176, 150, .12);
+  background:
+    radial-gradient(60% 50% at 12% 0%, var(--atmos-a), transparent 70%),
+    radial-gradient(50% 45% at 92% 100%, var(--atmos-b), transparent 70%),
+    var(--paper);
+  transition: --atmos-a 600ms ease, --atmos-b 600ms ease;
+}
+
+[data-theme="dark"] .collection {
+  --atmos-a: rgba(72, 88, 140, .16);
+  --atmos-b: rgba(120, 96, 60, .08);
+}
+
+.collection-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.pieces {
+  display: flex;
+  gap: clamp(10px, 1.1vw, 16px);
+  width: 100%;
+  margin-top: clamp(16px, 3vh, 40px);
+  padding: 24px max(clamp(18px, 2.4vw, 56px), calc((100% - 1360px) / 2)) 38px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: clamp(18px, 2.4vw, 56px);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.pieces::-webkit-scrollbar { display: none; }
+.pieces li { flex: 1 0 160px; scroll-snap-align: start; }
+
+.pieces-nav { display: flex; gap: 8px; }
+.pieces-nav[hidden] { display: none; }
+
+.pieces-nav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 200ms ease, opacity 200ms ease;
+}
+
+.pieces-nav button:hover:not(:disabled) { border-color: var(--ink); }
+.pieces-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pieces-nav button:disabled { opacity: .35; cursor: default; }
+.pieces-nav svg { width: 18px; height: 18px; fill: none; stroke: currentcolor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 600px) {
+  .piece { min-height: 366px; }
+  .pieces li { flex-basis: 172px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece,
+  .piece-liquid,
+  .piece-shape::before,
+  .piece-shine,
+  .piece-orbit { transition: none; }
+  .piece-wave,
+  .piece-wave-back,
+  .piece.is-star .piece-art::before { animation: none; }
+}

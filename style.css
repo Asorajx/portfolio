@@ -52,12 +52,8 @@ html {
 section[id] { scroll-margin-top: 67px; }
 body {
   margin: 0;
-  background:
-    radial-gradient(circle at 20% 15%, rgba(122, 72, 85, 0.055), transparent 24rem),
-    linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
   color: var(--ink);
   font-family: var(--font-sans);
-  transition: background 240ms ease, color 240ms ease;
 }
 
 body::before {
@@ -84,8 +80,6 @@ img { max-width: 100%; }
    ========================= */
 
 .container { width: min(calc(100% - 48px), var(--max-width)); margin-inline: auto; }
-.section { position: relative; padding: 96px 0; overflow: hidden; }
-.section > .container { position: relative; z-index: 2; }
 .eyebrow {
   margin: 0 0 12px;
   color: var(--plum);
@@ -101,12 +95,8 @@ img { max-width: 100%; }
    ========================= */
 
 .site-header {
-  position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(14px);
 }
 .nav-wrapper { min-height: 66px; display: flex; align-items: center; gap: 32px; }
 .logo {
@@ -394,46 +384,6 @@ img { max-width: 100%; }
 
 
 /* =========================
-   Shared Components
-   ========================= */
-
-/* Shared sticky note used for contact/profile notes. */
-.apothecary-note {
-  position: relative;
-  min-height: 390px;
-  padding: 24px 24px 22px;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 90%, transparent);
-  box-shadow: var(--shadow);
-  transform: rotate(1.3deg);
-  transition: border-color 240ms ease, box-shadow 240ms ease;
-}
-
-.apothecary-note::before, .apothecary-note::after {
-  content: "";
-  position: absolute;
-  width: 54px;
-  height: 18px;
-  background: rgba(150, 129, 79, 0.17);
-  border: 1px solid rgba(150, 129, 79, 0.14);
-}
-.apothecary-note::before { top: -10px; left: 38px; transform: rotate(-4deg); }
-.apothecary-note::after { right: 30px; bottom: -9px; transform: rotate(5deg); }
-.note-topline {
-  display: flex;
-  justify-content: space-between;
-  gap: 18px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font-size: var(--text-micro);
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-
-/* =========================
    Ambient Spirit Lights
    ========================= */
 
@@ -484,12 +434,6 @@ img { max-width: 100%; }
 
 .spirit-light:nth-child(4n)::before {
   inset: -4px;
-}
-
-/* Keep the cabinet's lights sparse on smaller screens. */
-@media (max-width: 680px) {
-  #cabinet .spirit-light:not(:nth-child(3n + 1)) { display: none; }
-  #background .spirit-light:nth-child(even) { display: none; }
 }
 
 /* Off-screen sections hold their lights mid-motion. */
@@ -557,7 +501,6 @@ img { max-width: 100%; }
 
 .site-footer {
   padding: 36px 0;
-  border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: var(--text-sm);
 }
@@ -607,10 +550,6 @@ img { max-width: 100%; }
 .footer-back-link { text-decoration: none; }
 
 /* Thin divider between the two links. */
-.footer-back-link {
-  padding-left: 14px;
-  border-left: 1px solid var(--line);
-}
 .footer-contact:hover,
 .footer-back-link:hover { color: var(--green-deep); }
 .footer-contact:focus-visible,
@@ -623,10 +562,6 @@ img { max-width: 100%; }
 /* =========================
    Responsive CSS
    ========================= */
-
-@media (max-width: 840px) {
-  .apothecary-note { max-width: 500px; }
-}
 
 @media (max-width: 680px) {
   .container { width: min(calc(100% - 30px), var(--max-width)); }
@@ -651,8 +586,6 @@ img { max-width: 100%; }
   }
   .nav-links::after { bottom: 0; }
   .theme-toggle { margin-left: auto; }
-  .apothecary-note { min-height: 0; padding: 20px; transform: none; }
-  .section { padding: 72px 0; }
 }
 
 /* Reduced motion applies to shared and page-specific animations. */
@@ -673,57 +606,7 @@ img { max-width: 100%; }
    ========================= */
 
 /* Shimmer Text: add data-shimmer (optional data-wave, data-duration) to any text. */
-.shimmer-text {
-  --shimmer-base: color-mix(in srgb, var(--ink) 58%, var(--paper));
-  --shimmer-highlight: var(--ink);
-  --peak-transform: none;
-}
 
-.shimmer-text[data-wave="true"] {
-  --peak-transform: translateY(-4px) rotate(6deg);
-}
-
-.shimmer-word {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.shimmer-letter {
-  display: inline-block;
-  color: var(--shimmer-base);
-  animation: shimmer var(--loop) ease-in-out infinite;
-  animation-delay: calc(var(--i) * var(--stagger));
-}
-
-@keyframes shimmer {
-  0%, 40%, 100% {
-    color: var(--shimmer-base);
-    transform: none;
-  }
-
-  20% {
-    color: var(--shimmer-highlight);
-    transform: var(--peak-transform);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .shimmer-letter {
-    color: inherit;
-    animation: none;
-  }
-}
-
-
-/* =========================
-   Shared Interaction Details
-   ========================= */
-
-.apothecary-note:hover,
-.apothecary-note:focus-within {
-  border-color: var(--gold);
-  box-shadow: var(--shadow), 0 0 28px color-mix(in srgb, var(--gold) 9%, transparent);
-}
 
 /* Flying Arrow: the arrow slides out while a copy slides in from the opposite side. */
 .fly-arrow {
@@ -766,8 +649,7 @@ a:is(:hover, :focus-visible) .fly-arrow--up > span:last-child { transform: trans
 @media (prefers-reduced-motion: reduce) {
   .fly-arrow > span { transition: none !important; }
 }
-.primary-button:focus-visible,
-.project-detail-button:focus-visible {
+.primary-button:focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
 }
@@ -788,15 +670,12 @@ a:is(:hover, :focus-visible) .fly-arrow--up > span:last-child { transform: trans
    ========================= */
 
 /* Pill buttons: an outline that fills on hover. Primary buttons start filled. */
-.primary-button,
-.project-detail-button {
+.primary-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 1px solid color-mix(in srgb, var(--button-accent) 55%, var(--line));
   border-radius: 16px;
-  background: linear-gradient(var(--button-accent), var(--button-accent)) no-repeat left / 0% 100%;
-  color: var(--button-accent);
   font-weight: 700;
   line-height: 1;
   transition:
@@ -806,33 +685,28 @@ a:is(:hover, :focus-visible) .fly-arrow--up > span:last-child { transform: trans
     color 160ms ease;
 }
 
-.primary-button:is(:hover, :focus-visible),
-.project-detail-button:is(:hover, :focus-visible) {
+.primary-button:is(:hover, :focus-visible) {
   transform: var(--btn-lift);
   border-color: var(--button-accent);
-  background-size: 100% 100%;
   color: var(--paper);
 }
 
 /* Squircle: smoother corners where supported; other browsers show the same 16px rounded corners. */
 @supports (corner-shape: squircle) {
-  .primary-button,
-  .project-detail-button {
+  .primary-button {
     corner-shape: squircle;
   }
 }
 
 /* Primary: solid ink that sweeps to a slightly softer shade. */
-.primary-button,
-.project-detail-button--primary {
+.primary-button {
   --button-sweep: color-mix(in srgb, var(--button-accent) 86%, var(--paper));
   border-color: var(--button-accent);
   background: linear-gradient(var(--button-sweep), var(--button-sweep)) no-repeat left / 0% 100% var(--button-accent);
   color: var(--paper);
 }
 
-.primary-button:is(:hover, :focus-visible),
-.project-detail-button--primary:is(:hover, :focus-visible) {
+.primary-button:is(:hover, :focus-visible) {
   background-size: 100% 100%;
 }
 
@@ -890,3 +764,20 @@ html[data-theme="dark"] { color-scheme: dark; }
 }
 
 h1, h2, h3 { text-wrap: balance; }
+
+
+/* =========================
+   Transition Canvas
+   ========================= */
+
+.fx-canvas {
+  position: fixed;
+  z-index: 1150;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.fx-canvas.is-active { visibility: visible; }

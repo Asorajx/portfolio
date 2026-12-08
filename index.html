@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-variant="a">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Logo Character -->
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&text=%E4%BF%8A&display=swap" rel="stylesheet">
 
@@ -38,6 +38,21 @@
         (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     } catch (error) {}
 
+    /* A project link from another page stays in its colour until the project is ready. */
+    try {
+      const arrival = JSON.parse(sessionStorage.getItem('project-arrival'));
+      sessionStorage.removeItem('project-arrival');
+      if (arrival && location.hash === `#${arrival.id}`) {
+        window.projectArrival = arrival;
+        document.documentElement.style.background = arrival.colour;
+        document.documentElement.classList.add('is-arriving');
+        addEventListener('load', () => document.documentElement.classList.remove('is-arriving'));
+      }
+    } catch (error) {}
+
+    /* Older Links */
+    if (location.hash === '#cabinet') history.replaceState(null, '', '#work');
+
     /* Jump straight to a linked section instead of smooth-scrolling the whole page on arrival. */
     if (location.hash) {
       document.documentElement.style.scrollBehavior = 'auto';
@@ -47,7 +62,6 @@
     }
   </script>
   <link rel="stylesheet" href="style.css">
-  <!-- Book Preview Styles -->
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="sky.css">
   <link rel="stylesheet" href="lantern.css">
@@ -56,6 +70,12 @@
   <link rel="stylesheet" href="badge-component.css">
   <link rel="stylesheet" href="counter.css">
   <link rel="stylesheet" href="hero-compact.css">
+  <link rel="stylesheet" href="demo-video.css">
+  <link rel="stylesheet" href="dock.css">
+  <link rel="stylesheet" href="collection.css">
+  <link rel="stylesheet" href="collection-plaques.css">
+  <link rel="stylesheet" href="project-view.css">
+  <link rel="stylesheet" href="contact-circle.css">
   <meta name="theme-color" content="#f3eedf" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#19211d" media="(prefers-color-scheme: dark)">
 </head>
@@ -63,17 +83,15 @@
 <body>
   <a class="skip-link" href="#main">Skip to Content</a>
 
-
-  <!-- =========================
-       Header and Navigation
-       ========================= -->
-
-  <!-- Sideways blur used while the lantern flies. -->
   <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
     <filter id="motionBlur" x="-30%" y="-10%" width="160%" height="120%">
       <feGaussianBlur id="motionBlurFx" stdDeviation="0 0"/>
     </filter>
   </svg>
+
+  <!-- =========================
+       Header and Navigation
+       ========================= -->
 
   <header class="site-header">
     <div class="container nav-wrapper">
@@ -83,9 +101,9 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a class="active" href="#cabinet">Projects</a>
+        <a class="active" href="#work">Projects</a>
         <a href="./about.html">About</a>
-        <a href="#contact" data-contact-nav>Contact</a>
+        <a href="#contact">Contact</a>
       </nav>
 
       <label class="theme-toggle theme-switch" title="Toggle light and dark theme">
@@ -215,159 +233,108 @@
 
 
   <!-- =========================
-       Cabinet
+       Collection
        ========================= -->
 
-    <section id="cabinet" class="section" aria-labelledby="cabinetTitle">
-      <div class="container">
-        <h2 id="cabinetTitle" class="cabinet-heading">Projects I've Worked On</h2>
-        <!-- cabinet.js builds the drawers from project-data.js. -->
-        <div class="cabinet"></div>
+    <section id="work" class="collection" aria-labelledby="collectionTitle">
+      <div class="collection-head">
+        <div>
+          <p class="eyebrow">The collection</p>
+          <h2 id="collectionTitle">Projects I’ve worked on</h2>
+        </div>
+        <div class="pieces-nav" id="piecesNav" hidden>
+          <button type="button" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
       </div>
+      <ul class="pieces" id="pieces"></ul>
     </section>
 
 
   <!-- =========================
-       Magic Circle and Contact
+       Contact
        ========================= -->
 
-    <section id="contact" class="contact-section">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <aside class="apothecary-note contact-note" aria-label="Contact information">
-            <div class="note-topline">
-              <span>Contact</span>
-              <span>Details</span>
-            </div>
-
-            <div class="contact-note-body contact-note-compact">
-
-              <div class="contact-email-block">
-                <span class="contact-detail-label">Email</span>
-                <div class="contact-email-line">
-
-                  <a class="contact-email-address" href="mailto:xaranjin@gmail.com">xaranjin@gmail.com</a>
-                  <button class="contact-copy-button" type="button" data-copy-email="xaranjin@gmail.com" aria-label="Copy email address" title="Copy email address">
-                    <svg class="copy-symbol" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="1.5" pathLength="1"></rect><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-10A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17H8" pathLength="1"></path></svg>
-                    <svg class="copy-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10" pathLength="1"></path></svg>
-                  </button>
-
-                </div>
-              </div>
-
-              <button class="contact-form-button" type="button" data-open-contact>
-                Contact me <span class="fly-arrow fly-arrow--right" aria-hidden="true"><span>→</span><span>→</span></span>
-              </button>
-
-            </div>
-          </aside>
-        </div>
-
-        <div class="hero-note-wrap">
-          <div class="magic-circle-stage" aria-label="Contact links">
-            <svg class="magic-circle" viewBox="0 0 360 360" aria-hidden="true" focusable="false">
-              <defs>
-                <filter id="magicGlow" x="-35%" y="-35%" width="170%" height="170%">
-                  <feGaussianBlur stdDeviation="1.35" result="blur"/>
-                  <feMerge>
-                    <feMergeNode in="blur"/>
-                    <feMergeNode in="SourceGraphic"/>
-                  </feMerge>
-                </filter>
-              </defs>
-              <g class="magic-glyph" filter="url(#magicGlow)">
-
-                <circle class="magic-ring magic-ring-outer" cx="180" cy="180" r="151"/>
-                <circle class="magic-ring magic-ring-inner" cx="180" cy="180" r="139"/>
-
-                <path class="magic-reflected-lines" d="M180 35 L49 105 L57 258 L180 331 L303 258 L311 105 Z"/>
-
-                <path class="magic-crescent" d="M180 62 C290 82 307 190 266 239 C228 282 145 290 80 249 C154 267 220 251 244 214 C274 158 250 91 180 62 Z"/>
-                <path class="magic-crescent" transform="translate(360 0) scale(-1 1)" d="M180 62 C290 82 307 190 266 239 C228 282 145 290 80 249 C154 267 220 251 244 214 C274 158 250 91 180 62 Z"/>
-
-                <circle class="magic-core-orbit" cx="180" cy="174" r="55"/>
-                <circle class="magic-core" cx="180" cy="174" r="37"/>
-
-                <path class="magic-core-mark" d="M180 137 L212 155.5 L212 192.5 L180 211 L148 192.5 L148 155.5 Z"/>
-
-                <path class="magic-pisces" d="M171 162 Q180 174 171 186 M189 162 Q180 174 189 186 M168 174 H192"/>
-
-                <circle class="magic-node-halo magic-node-email" cx="180" cy="35" r="26"/>
-                <circle class="magic-seal magic-node-email" cx="180" cy="35" r="19"/>
-
-                <circle class="magic-node-halo magic-node-github" cx="57" cy="258" r="26"/>
-                <circle class="magic-seal magic-node-github" cx="57" cy="258" r="19"/>
-
-                <circle class="magic-node-halo magic-node-linkedin" cx="303" cy="258" r="26"/>
-                <circle class="magic-seal magic-node-linkedin" cx="303" cy="258" r="19"/>
-
-              </g>
-            </svg>
-
-            <div class="magic-socials">
-              <a
-                class="magic-social-link magic-social-email"
-                data-magic-node="email"
-                href="mailto:xaranjin@gmail.com"
-                aria-label="Send email"
-                title="Email"
-              >
-                <span class="magic-social-icon magic-social-icon-email" aria-hidden="true"></span>
-              </a>
-
-              <a
-                class="magic-social-link magic-social-github"
-                data-magic-node="github"
-                href="https://github.com/Asorajx"
-                aria-label="GitHub"
-                title="GitHub"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span class="magic-social-icon magic-social-icon-github" aria-hidden="true"></span>
-              </a>
-
-              <a
-                class="magic-social-link magic-social-linkedin"
-                data-magic-node="linkedin"
-                href="https://www.linkedin.com/in/junx1ang/"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span class="magic-social-icon magic-social-icon-linkedin" aria-hidden="true"></span>
-              </a>
-            </div>
-          </div>
-
-        </div>
+    <section id="contact" class="closing">
+      <h2 class="eyebrow">Contact</h2>
+      <div class="astral" id="astral">
+        <svg viewBox="0 0 400 415" xmlns="http://www.w3.org/2000/svg" aria-label="Contact links">
+        <defs>
+          <filter id="abGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+          <radialGradient id="abAura"><stop stop-color="var(--halo)" stop-opacity=".08"/><stop offset="1" stop-color="var(--halo)" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="180" fill="url(#abAura)"/>
+        <g class="outer" fill="none" stroke="var(--outer)">
+          <circle class="glow" cx="200" cy="200" r="140" stroke-width="1.4" filter="url(#abGlow)"/>
+          <circle cx="200" cy="200" r="140" stroke-width="1.4" opacity=".85"/>
+          <circle cx="200" cy="200" r="132" stroke-width=".65" opacity=".55"/>
+        </g>
+        <g id="astralOrbits" fill="none" stroke="var(--line)"></g>
+        <g id="astralArcs" fill="none" stroke="var(--arc)"></g>
+        <g class="inner" fill="none" stroke="var(--inner)">
+          <circle cx="200" cy="200" r="58" stroke-width=".65" opacity=".45"/>
+          <circle cx="200" cy="200" r="50" stroke-width="1.2" stroke-dasharray="1 6" opacity=".75"/>
+        </g>
+        <g class="energy" fill="var(--bright)"><circle cx="200" cy="60" r="2.1"/><circle cx="78.756" cy="270" r="2.1"/><circle cx="321.244" cy="270" r="2.1"/></g>
+        <g class="core" id="astralCore" tabindex="0" role="button" aria-label="Show contact links" aria-expanded="false">
+          <circle class="glow" cx="200" cy="200" r="34" fill="none" stroke="var(--rim)" stroke-width="1.3" filter="url(#abGlow)"/>
+          <circle class="coreRim" cx="200" cy="200" r="34" fill="var(--core)" stroke="var(--rim)" stroke-width="1.3"/>
+          <circle cx="200" cy="200" r="29" fill="none" stroke="var(--coreline)" stroke-width=".65"/>
+          <g class="coreSymbol" fill="none" stroke="var(--sigil)">
+            <path d="M200 172 L224 186 L224 214 L200 228 L176 214 L176 186Z" stroke-width=".7" opacity=".7"/>
+            <path class="glow" d="M188.75 185 Q200 200 188.75 215 M211.25 185 Q200 200 211.25 215 M185 200 H215" stroke-width="1.9" stroke-linecap="round" filter="url(#abGlow)"/>
+            <path d="M188.75 185 Q200 200 188.75 215 M211.25 185 Q200 200 211.25 215 M185 200 H215" stroke-width="1.9" stroke-linecap="round"/>
+          </g>
+        </g>
+        <g id="astralNodes"></g>
+        </svg>
       </div>
+      <div class="contact-email-line">
+        <a class="contact-email-address" href="mailto:xaranjin@gmail.com">xaranjin@gmail.com</a>
+        <button class="contact-copy-button" type="button" data-copy-email="xaranjin@gmail.com" aria-label="Copy email address" title="Copy email address">
+          <svg class="copy-symbol" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="1.5" pathLength="1"></rect><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-10A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17H8" pathLength="1"></path></svg>
+          <svg class="copy-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10" pathLength="1"></path></svg>
+        </button>
+      </div>
+      <button class="contact-form-button" type="button" data-open-contact>
+        Contact me <span class="fly-arrow fly-arrow--right" aria-hidden="true"><span>→</span><span>→</span></span>
+      </button>
     </section>
 
   </main>
 
-
   <!-- =========================
-       Footer
+       Dock
        ========================= -->
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-row">
-        <div class="footer-brand">
-          <p class="footer-name">Jun Xiang</p>
-          <p class="footer-tagline">© <span id="currentYear">2026</span> · Thanks for stopping by.</p>
-        </div>
-
-        <div class="footer-links">
-          <a class="footer-contact" href="#contact" data-contact-nav>Contact</a>
-          <a class="footer-back-link" href="#home">Back to top <span class="fly-arrow fly-arrow--up" aria-hidden="true"><span>↑</span><span>↑</span></span></a>
+  <header class="dock-header" id="header">
+    <nav class="dock" id="dock" aria-label="Projects">
+      <div class="scroller" id="scroller">
+        <div class="rail" id="rail">
+          <div class="stage" id="stage"></div>
         </div>
       </div>
-    </div>
-  </footer>
+    </nav>
+    <p class="visually-hidden" id="announce" aria-live="polite"></p>
+  </header>
+  <button class="bookmark" id="bookmark" type="button" aria-label="Show projects" hidden></button>
 
+  <!-- The dock script expects these controls and record fields. They stay hidden. -->
+  <div hidden>
+    <select id="presetSelect"><option value="combined">Combined</option></select>
+    <select id="shapeSelect"><option value="adaptive">Adaptive arc</option></select>
+    <select id="engineSelect"><option value="orbit">Custom orbit</option></select>
+    <select id="countSelect"><option value="7">7</option></select>
+    <select id="themeSelect"><option value="dark">Dark</option><option value="light">Light</option></select>
+    <input id="depthRange" type="range" min="20" max="30" value="22">
+    <input id="zoomRange" type="range" min="100" max="140" value="140">
+    <input id="rippleCheck" type="checkbox" checked>
+    <input id="lightCheck" type="checkbox" checked>
+    <input id="imprintCheck" type="checkbox">
+    <input id="inkCheck" type="checkbox" checked>
+    <div id="recordHead"><div id="recordBadge"></div><p id="meta"></p><h1 id="title"></h1><canvas id="emboss"></canvas></div>
+    <div id="recordBody"><p id="summary"></p><p id="description"></p></div>
+  </div>
 
   <!-- =========================
        Contact Form
@@ -432,18 +399,27 @@
     </div>
   </div>
 
-
   <!-- =========================
        Scripts
        ========================= -->
 
-  <!-- Project data/renderer loads before the shared interaction script. -->
   <script src="project-data.js"></script>
   <script src="script.js"></script>
   <script src="contact.js"></script>
-  <script src="cabinet.js"></script>
   <script src="lantern.js"></script>
   <script src="badge-component.js"></script>
   <script src="desk.js"></script>
+  <script src="demo-video.js"></script>
+  <script src="dock-ink.js"></script>
+  <script src="transitions.js"></script>
+  <script src="project-view.js"></script>
+  <script src="dock.js"></script>
+  <script src="project-page.js"></script>
+  <script>
+    window.plaqueFill = 100
+    window.floodOptions = { sure: true, cover: 360, reveal: 320 }
+  </script>
+  <script src="collection.js"></script>
+  <script src="contact-circle.js"></script>
 </body>
 </html>

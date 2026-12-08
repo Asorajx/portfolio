@@ -253,72 +253,18 @@ window.portfolioProjects = [
 
 
 /* =========================
-   Project Section Visibility
+   Project Colours
    ========================= */
 
-/* Optional Sections, Chapter Numbers, Tech Stack and Team */
-window.syncProjectSections = function syncProjectSections(root, project) {
-  if (!root || !project) return
-
-  const fields = {
-    projectDemoSection: !!project.hasDemo,
-    projectStorySection: !!project.story,
-    projectThenNowSection: !!(project.oldDemo || project.oldImage || project.thenNowNote),
-    projectDemo: !!project.liveDemo,
-    projectGithub: !!project.github,
-    projectDocumentation: !!project.documentation,
-  }
-
-  Object.entries(fields).forEach(([id, visible]) => {
-    const element = root.querySelector(`[id="${id}"], [data-source-id="${id}"]`)
-    if (element) element.hidden = !visible
-  })
-
-  const storyTitle = root.querySelector('[id="projectStoryTitle"], [data-source-id="projectStoryTitle"]')
-  if (storyTitle) {
-    storyTitle.textContent = project.storyTitle || 'More about this project'
-  }
-
-  /* Chapter Numbers */
-  const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI']
-  ;[...root.querySelectorAll('[data-chapter]')]
-    .filter(chapter => !chapter.hidden)
-    .forEach((chapter, index) => {
-      chapter.dataset.band = index % 2
-      chapter.querySelectorAll('[data-chapter-number]').forEach(number => {
-        number.textContent = numerals[index]
-      })
-    })
-
-  /* Tech Stack: every group shows, with a dash when empty. */
-  const tech = project.tech || {}
-  ;['frontend', 'backend', 'tools'].forEach(group => {
-    const id = `projectTech${group[0].toUpperCase()}${group.slice(1)}`
-    const list = root.querySelector(`[id="${id}"], [data-source-id="${id}"]`)
-    if (!list) return
-    const items = tech[group] || []
-    list.replaceChildren(...items.map(item => {
-      const tag = document.createElement('span')
-      tag.className = 'project-tech-tag'
-      tag.textContent = item
-      return tag
-    }))
-    if (!items.length) list.textContent = '-'
-  })
-
-  /* Updated Note: shown in the project record and under What changed? */
-  ;['projectUpdated', 'projectThenNowUpdated'].forEach(id => {
-    const note = root.querySelector(`[id="${id}"], [data-source-id="${id}"]`)
-    if (!note) return
-    note.hidden = !project.updated
-    note.textContent = project.updated ? `Updated ${project.updated}` : ''
-  })
-
-  const team = root.querySelector('[id="projectTeamStatus"], [data-source-id="projectTeamStatus"]')
-  if (team) {
-    const isGroup = project.team === 'group'
-    team.textContent = isGroup ? 'Group' : 'Solo'
-  }
+/* Each project's own colour, used for transitions and accents. */
+window.projectTones = {
+  mosaic: '#33406b',
+  honeypot: '#7a5a1f',
+  writepretty: '#2f6f9f',
+  loop: '#262b36',
+  starjot: '#3a4fc0',
+  exceldex: '#2a7048',
+  tenax: '#1c2733',
 }
 
 

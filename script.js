@@ -38,7 +38,7 @@ if (themeButton) {
   const links = navigation?.querySelectorAll('a')
   const contactSection = document.getElementById('contact')
   let activeLink = navigation?.querySelector('a.active')
-  let trackMainPageSections = ['#contact', '#cabinet'].includes(window.location.hash)
+  let trackMainPageSections = ['#contact', '#work'].includes(window.location.hash)
 
   if (!navigation || !links?.length) return
 
@@ -80,7 +80,7 @@ if (themeButton) {
   function syncMainPageSection() {
     if (!trackMainPageSections || !contactSection) return
 
-    const projectsLink = findHashLink('#cabinet')
+    const projectsLink = findHashLink('#work')
     const contactLink = findHashLink('#contact')
 
     if (!projectsLink || !contactLink) return
@@ -119,7 +119,7 @@ if (themeButton) {
   })
 
   window.addEventListener('hashchange', () => {
-    trackMainPageSections = ['#contact', '#cabinet'].includes(window.location.hash)
+    trackMainPageSections = ['#contact', '#work'].includes(window.location.hash)
     restoreHighlight()
   })
 
@@ -148,45 +148,6 @@ if (themeButton) {
 
 
 /* =========================
-   Magic Contact Circle
-   ========================= */
-
-;(function setupMagicContactCircle() {
-  const stage = document.querySelector('.magic-circle-stage')
-  const links = document.querySelectorAll('[data-magic-node]')
-
-  if (!stage || !links.length) return
-
-  let activeNode = null
-
-  function activate(link) {
-    const node = link.dataset.magicNode
-    if (!node) return
-
-    if (activeNode) stage.classList.remove(`is-${activeNode}`)
-    activeNode = node
-    stage.classList.add('is-resonating', `is-${node}`)
-  }
-
-  function deactivate() {
-    stage.classList.remove('is-resonating')
-
-    if (activeNode) {
-      stage.classList.remove(`is-${activeNode}`)
-      activeNode = null
-    }
-  }
-
-  links.forEach(link => {
-    link.addEventListener('mouseenter', () => activate(link))
-    link.addEventListener('mouseleave', deactivate)
-    link.addEventListener('focus', () => activate(link))
-    link.addEventListener('blur', deactivate)
-  })
-})()
-
-
-/* =========================
    Spirit Lights
    ========================= */
 
@@ -196,11 +157,6 @@ if (themeButton) {
   const layouts = {
     home: [[9, 22],[49, 20],[46, 69],[91, 62]],
     contact: [[9, 22],[49, 20],[46, 69],[91, 62],[27, 41],[68, 28],[58, 84],[31, 88]],
-    projects: [[9, 24],[28, 68],[75, 25],[91, 70]],
-    cabinet: [[8, 24],[25, 19],[53, 23],[84, 21],[94, 38],[7, 48],[92, 58],[13, 73],[38, 84],[67, 79],[89, 86]],
-    about: [[12, 22],[88, 18],[18, 76],[82, 72]],
-    background: [[7, 8],[93, 14],[9, 32],[91, 40],[6, 58],[94, 64],[11, 84],[89, 90]],
-    projectDetail: [[7, 12],[93, 17],[9, 39],[91, 47],[5, 67],[95, 76],[22, 91],[79, 92]],
   }
 
   /* Pause a layer's CSS animations only while it is genuinely off-screen (200px margin so lights are already moving as they scroll in). Paused animations resume where they stopped. */
@@ -261,7 +217,7 @@ if (currentYear) {
    Footer Back To Top
    ========================= */
 
-/* Scroll without changing the URL hash, which the project page uses as its project ID. */
+/* Scroll without changing the URL hash, which the project view uses as its project ID. */
 document.querySelectorAll('.footer-back-link').forEach(link => {
   link.addEventListener('click', event => {
     event.preventDefault()
@@ -334,12 +290,10 @@ document.querySelectorAll('.footer-back-link').forEach(link => {
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' })
 
   const sections = document.querySelectorAll(
-    '.hero-copy, .hero-note-wrap, .about-intro, .listening-note, .project-detail-intro, .project-record, .project-detail-section, .about-background-row',
+    '.hero-copy, .listening-note',
   )
 
   sections.forEach(element => {
-    if (element.closest('.about-page') && !preference.matches) return
-
     /* Hide elements up front so they never flash in before their fade starts. */
     element.classList.add('apothecary-pending')
 
@@ -440,41 +394,4 @@ document.querySelectorAll('.footer-back-link').forEach(link => {
   fitWidth()
   if (document.fonts) document.fonts.ready.then(fitWidth)
   schedule(readTime + 600)
-})()
-
-
-/* =========================
-   Shimmer Text
-   ========================= */
-
-/* Split each [data-shimmer] element into letters that light up from left to right. */
-;(function setupShimmerText() {
-  document.querySelectorAll('[data-shimmer]').forEach(element => {
-    const text = element.textContent.trim().replace(/\s+/g, ' ')
-    const duration = Math.max(0.2, Number(element.dataset.duration) || 1)
-    const letterCount = text.replace(/ /g, '').length
-    let index = 0
-
-    element.classList.add('shimmer-text')
-    element.dataset.wave = String(element.dataset.wave === 'true')
-    element.setAttribute('aria-label', text)
-    element.style.setProperty('--loop', `${duration * 2 + 0.6}s`)
-    element.style.setProperty('--stagger', `${duration / Math.max(letterCount, 1)}s`)
-
-    /* Words stay together so the text still wraps between words. */
-    const parts = text.split(' ').flatMap((word, wordIndex) => {
-      const wordSpan = document.createElement('span')
-      wordSpan.className = 'shimmer-word'
-      wordSpan.setAttribute('aria-hidden', 'true')
-      Array.from(word).forEach(character => {
-        const letter = document.createElement('span')
-        letter.className = 'shimmer-letter'
-        letter.textContent = character
-        letter.style.setProperty('--i', index++)
-        wordSpan.append(letter)
-      })
-      return wordIndex === 0 ? [wordSpan] : [' ', wordSpan]
-    })
-    element.replaceChildren(...parts)
-  })
 })()
