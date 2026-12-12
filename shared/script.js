@@ -148,6 +148,83 @@ if (themeButton) {
 
 
 /* =========================
+   Navigation Glide
+   ========================= */
+
+/* Links to a section on this page ease there instead of jumping. */
+;(function setupNavigationGlide() {
+  const root = document.documentElement
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const stops = ['wheel', 'touchstart', 'pointerdown', 'keydown']
+  let frame = 0
+  let settle = () => {}
+
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+
+  /* Ends the glide, either on arrival or as soon as the visitor scrolls for themselves. */
+  function stop() {
+    cancelAnimationFrame(frame)
+    stops.forEach(type => window.removeEventListener(type, stop))
+    root.style.scrollBehavior = ''
+    settle()
+  }
+
+  function timeFor(distance) {
+    return Math.min(1100, 500 + Math.abs(distance) * .25)
+  }
+
+  function to(top) {
+    stop()
+
+    const from = window.scrollY
+    const distance = Math.max(0, Math.min(top, root.scrollHeight - window.innerHeight)) - from
+    const duration = timeFor(distance)
+
+    return new Promise(resolve => {
+      const start = performance.now()
+
+      settle = resolve
+      root.style.scrollBehavior = 'auto'
+      stops.forEach(type => window.addEventListener(type, stop, { passive: true }))
+
+      frame = requestAnimationFrame(function step(now) {
+        const t = Math.min(1, Math.max(0, (now - start) / duration))
+
+        window.scrollTo(0, from + distance * ease(t))
+        if (t < 1) frame = requestAnimationFrame(step)
+        else stop()
+      })
+    })
+  }
+
+  window.NavGlide = { to }
+
+  document.querySelectorAll('.nav-links a[href^="#"], .logo[href^="#"]').forEach(link => {
+    link.addEventListener('click', event => {
+      const section = document.querySelector(link.getAttribute('href'))
+
+      if (!section || calm.matches || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+
+      event.preventDefault()
+
+      const top = section.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(section).scrollMarginTop)
+      const distance = top - window.scrollY
+
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash)
+      window.dispatchEvent(new HashChangeEvent('hashchange'))
+
+      /* Lets a section play its entrance when it is not already on screen. */
+      if (Math.abs(distance) > window.innerHeight * .5) {
+        section.dispatchEvent(new CustomEvent('glide', { detail: { duration: timeFor(distance) } }))
+      }
+
+      to(top)
+    })
+  })
+})()
+
+
+/* =========================
    Spirit Lights
    ========================= */
 

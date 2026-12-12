@@ -61,21 +61,21 @@
       }));
     }
   </script>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="theme.css">
-  <link rel="stylesheet" href="sky.css">
-  <link rel="stylesheet" href="lantern.css">
-  <link rel="stylesheet" href="lantern-materials.css">
-  <link rel="stylesheet" href="home.css">
-  <link rel="stylesheet" href="badge-component.css">
-  <link rel="stylesheet" href="counter.css">
-  <link rel="stylesheet" href="hero-compact.css">
-  <link rel="stylesheet" href="demo-video.css">
-  <link rel="stylesheet" href="dock.css">
-  <link rel="stylesheet" href="collection.css">
-  <link rel="stylesheet" href="collection-plaques.css">
-  <link rel="stylesheet" href="project-view.css">
-  <link rel="stylesheet" href="contact-circle.css">
+  <link rel="stylesheet" href="shared/style.css">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/sky.css">
+  <link rel="stylesheet" href="shared/lantern.css">
+  <link rel="stylesheet" href="shared/lantern-materials.css">
+  <link rel="stylesheet" href="home/home.css">
+  <link rel="stylesheet" href="projects/badge-component.css">
+  <link rel="stylesheet" href="home/counter.css">
+  <link rel="stylesheet" href="home/hero-compact.css">
+  <link rel="stylesheet" href="projects/demo-video.css">
+  <link rel="stylesheet" href="projects/dock.css">
+  <link rel="stylesheet" href="projects/collection.css">
+  <link rel="stylesheet" href="projects/collection-plaques.css">
+  <link rel="stylesheet" href="projects/project-view.css">
+  <link rel="stylesheet" href="home/contact-circle.css">
   <meta name="theme-color" content="#f3eedf" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#19211d" media="(prefers-color-scheme: dark)">
 </head>
@@ -168,7 +168,7 @@
 
           <a class="hero-lantern" href="./about.html" aria-label="About me" data-words="About|me"></a>
           <!-- Drawn straight away, so the lantern is there from the first frame. -->
-          <script src="lantern-art.js"></script>
+          <script src="shared/lantern-art.js"></script>
         </div>
       </div>
 
@@ -245,6 +245,15 @@
         <div class="pieces-nav" id="piecesNav" hidden>
           <button type="button" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
           <button type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="pieces-filter">
+        <div class="filter-track" id="piecesFilter" role="group" aria-label="Filter projects">
+          <span class="filter-slider" aria-hidden="true"></span>
+          <button type="button" data-group="all" aria-pressed="true">All</button>
+          <button type="button" data-group="web" aria-pressed="false">Web</button>
+          <button type="button" data-group="desktop" aria-pressed="false">Desktop</button>
+          <button type="button" data-group="security" aria-pressed="false">Security</button>
         </div>
       </div>
       <ul class="pieces" id="pieces"></ul>
@@ -403,23 +412,23 @@
        Scripts
        ========================= -->
 
-  <script src="project-data.js"></script>
-  <script src="script.js"></script>
-  <script src="contact.js"></script>
-  <script src="lantern.js"></script>
-  <script src="badge-component.js"></script>
-  <script src="desk.js"></script>
-  <script src="demo-video.js"></script>
-  <script src="dock-ink.js"></script>
-  <script src="transitions.js"></script>
-  <script src="project-view.js"></script>
-  <script src="dock.js"></script>
-  <script src="project-page.js"></script>
+  <script src="shared/project-data.js"></script>
+  <script src="shared/script.js"></script>
+  <script src="home/contact.js"></script>
+  <script src="shared/lantern.js"></script>
+  <script src="projects/badge-component.js"></script>
+  <script src="home/desk.js"></script>
+  <script src="projects/demo-video.js"></script>
+  <script src="projects/dock-ink.js"></script>
+  <script src="shared/transitions.js"></script>
+  <script src="projects/project-view.js"></script>
+  <script src="projects/dock.js"></script>
+  <script src="projects/project-page.js"></script>
   <script>
     window.plaqueFill = 100
     window.floodOptions = { sure: true, cover: 360, reveal: 320 }
   </script>
-  <script src="collection.js"></script>
-  <script src="contact-circle.js"></script>
+  <script src="projects/collection.js"></script>
+  <script src="home/contact-circle.js"></script>
 </body>
 </html>

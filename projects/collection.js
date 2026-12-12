@@ -73,6 +73,61 @@
 
 
   /* =========================
+     Filters
+     ========================= */
+
+  const track = document.getElementById('piecesFilter')
+  const slider = track.querySelector('.filter-slider')
+  const filters = track.querySelectorAll('button')
+
+  /* The star slides to sit under the chosen filter. */
+  function slide() {
+    const chosen = track.querySelector('[aria-pressed="true"]')
+
+    slider.style.width = `${chosen.offsetWidth}px`
+    slider.style.translate = `${chosen.offsetLeft}px`
+  }
+
+  /* The plaques rise into place one after another. */
+  function deal(wait = 0) {
+    list.querySelectorAll('li:not([hidden])').forEach((item, index) => {
+      item.animate(
+        [{ opacity: 0, translate: '0 26px', scale: .94 }, { opacity: 1, translate: '0 0', scale: 1 }],
+        { duration: 420, delay: wait + index * 60, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' }
+      )
+    })
+  }
+
+  /* Reached from the navbar, the plaques rise in as the section arrives. */
+  document.getElementById('work').addEventListener('glide', event => deal(event.detail.duration * .6))
+
+  function filter(group) {
+    window.portfolioProjects.forEach((project, index) => {
+      list.children[index].hidden = group !== 'all' && !project.groups.includes(group)
+    })
+
+    filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.group === group))
+    list.scrollLeft = 0
+    update()
+    slide()
+
+    if (calm.matches) return
+
+    deal()
+    slider.animate(
+      [{ rotate: '0deg', scale: 1 }, { rotate: '90deg', scale: 1.5 }, { rotate: '180deg', scale: 1 }],
+      { duration: 620, easing: 'ease-in-out', pseudoElement: '::after' }
+    )
+  }
+
+  filters.forEach(button => button.addEventListener('click', () => filter(button.dataset.group)))
+
+  /* Also places the star once the fonts have loaded. */
+  new ResizeObserver(slide).observe(track)
+  filters.forEach(button => new ResizeObserver(slide).observe(button))
+
+
+  /* =========================
      Scrolling
      ========================= */
 
@@ -86,7 +141,7 @@
   }
 
   function step(direction) {
-    const width = list.querySelector('li').offsetWidth
+    const width = list.querySelector('li:not([hidden])').offsetWidth
 
     list.scrollBy({ left: direction * width * 2, behavior: calm.matches ? 'auto' : 'smooth' })
   }

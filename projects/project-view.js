@@ -146,6 +146,7 @@ window.Room = (function setupView() {
     starjot: ['React', 'TypeScript', 'Vite', 'Vitest'],
     exceldex: ['React', 'TypeScript', 'Vite', 'axe-core', 'Vitest'],
     tenax: ['Tauri', 'Rust', 'React', 'TypeScript'],
+    aekumi: ['Electron', 'React', 'TypeScript', 'React Flow', 'SQLite'],
   }
 
   /* Overview, Story and Contribution show only when the project has them. What changed joins while comparing. */

@@ -5,9 +5,9 @@
 /* Day Light */
 .desk {
   --sky-ink: #14171a;
-  --lacquer-image: url("assets/counter/lacquer-day.webp");
-  --resin-image: url("assets/counter/resin-day.webp");
-  --sky-image: url("assets/counter/reflect-day.webp");
+  --lacquer-image: url("../assets/counter/lacquer-day.webp");
+  --resin-image: url("../assets/counter/resin-day.webp");
+  --sky-image: url("../assets/counter/reflect-day.webp");
   --light: linear-gradient(180deg, rgba(255, 240, 232, .05), transparent 30%, rgba(34, 18, 48, .07));
   --lamp: rgba(255, 208, 150, .17);
   --lamp-water: rgba(255, 224, 172, .65);
@@ -44,9 +44,9 @@
 /* Night Light */
 [data-theme="dark"] .desk {
   --sky-ink: #f0efea;
-  --lacquer-image: url("assets/counter/lacquer-night.webp");
-  --resin-image: url("assets/counter/resin-night.webp");
-  --sky-image: url("assets/counter/reflect-night.webp");
+  --lacquer-image: url("../assets/counter/lacquer-night.webp");
+  --resin-image: url("../assets/counter/resin-night.webp");
+  --sky-image: url("../assets/counter/reflect-night.webp");
   --light:
     radial-gradient(50% 30% at 18% 0%, rgba(150, 168, 236, .08), transparent 72%),
     linear-gradient(180deg, transparent 26%, rgba(8, 4, 16, .3) 72%);
@@ -141,7 +141,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: url("assets/counter/shoreline-gold.webp") var(--tex-x) 0 / var(--tex-w) var(--tex-h) no-repeat;
+  background: url("../assets/counter/shoreline-gold.webp") var(--tex-x) 0 / var(--tex-w) var(--tex-h) no-repeat;
   pointer-events: none;
 }
 .counter-shell {
@@ -307,11 +307,18 @@
   }
   .counter-support { display: block; }
 
-  /* Small screens show the title only, without the project preview. */
-  .counter-preview { display: none; }
-  .desk.is-focused .counter-idle { opacity: 1; }
+  /* The smaller mirror fits a shorter preview. */
+  .counter-preview { padding: 4px 8px; gap: 10px; text-align: center; }
+  .preview-type { display: none; }
+  .preview-title { padding: 0; font-size: 20px; }
+  .preview-text { -webkit-line-clamp: 2; font-size: 11px; }
+  .preview-copy .hint-active { margin-top: 4px; font-size: 11px; }
   .desk .motif-mugwort { top: 45%; left: 68%; width: 22%; }
   .desk .motif-blooms { top: 22%; left: 75%; width: 18%; }
+}
+@media (max-width: 599px) {
+  .counter-preview { grid-template-columns: minmax(0, 1fr); }
+  .preview-media { display: none; }
 }
 @media (min-width: 600px) and (max-width: 840px) {
   .desk { --badge-target: 64px; }
@@ -322,6 +329,7 @@
 @media (max-height: 650px) and (max-width: 840px) {
   .desk { --badge-target: 48px; }
   .counter-mirror { --mirror-h: 80px; }
+  .preview-text { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .counter-idle, .counter-preview, .spot::before, .mirror, .motif { transition: none; }
@@ -350,7 +358,7 @@
 .resin {
   overflow: hidden;
   background: var(--resin-image) var(--tex-x) 0 / var(--tex-w) var(--tex-h) no-repeat;
-  mask: url("assets/counter/resin-day.webp") var(--tex-x) 0 / var(--tex-w) var(--tex-h) no-repeat;
+  mask: url("../assets/counter/resin-day.webp") var(--tex-x) 0 / var(--tex-w) var(--tex-h) no-repeat;
 }
 
 /* Light Across Both Materials */
@@ -462,7 +470,7 @@
 .sheen {
   position: absolute;
   inset: -25%;
-  background: url("assets/counter/resin-sheen.webp") 50% 0 / cover;
+  background: url("../assets/counter/resin-sheen.webp") 50% 0 / cover;
   opacity: calc(var(--sheen) * var(--reflect, 1));
   mix-blend-mode: soft-light;
 }
@@ -614,7 +622,7 @@
 
 @media (min-width: 841px) {
   .desk {
-    --render-image: url("assets/counter/counter-riser-day.webp");
+    --render-image: url("../assets/counter/counter-riser-day.webp");
     --zoom: .99;
     --badge-target: 100px;
     --rail: 0px;
@@ -626,7 +634,7 @@
     pointer-events: none;
   }
   [data-theme="dark"] .desk {
-    --render-image: url("assets/counter/counter-riser-night.webp");
+    --render-image: url("../assets/counter/counter-riser-night.webp");
   }
 
   .counter-render {
@@ -740,10 +748,10 @@
 }
 @media (min-width: 841px) {
   .desk {
-    --furniture-reflection: url("assets/counter/counter-riser-reflection-day.webp");
+    --furniture-reflection: url("../assets/counter/counter-riser-reflection-day.webp");
   }
   [data-theme="dark"] .desk {
-    --furniture-reflection: url("assets/counter/counter-riser-reflection-night.webp");
+    --furniture-reflection: url("../assets/counter/counter-riser-reflection-night.webp");
   }
   .furniture-reflection {
     display: block;

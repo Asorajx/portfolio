@@ -11,6 +11,7 @@ const badgeProjects = {
   starjot: { finish: 'porcelain', enamel: '#4f66d8' },
   exceldex: { finish: 'porcelain', enamel: '#f3f1e9' },
   tenax: { finish: 'celadon', enamel: '#191d23' },
+  aekumi: { finish: 'porcelain', enamel: '#443630' },
 }
 
 /* Side colours from the surface (0) up to the face (1). */

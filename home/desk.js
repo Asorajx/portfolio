@@ -20,7 +20,7 @@
   const featuredProjects = window.ProjectManager?.getFeatured() || []
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
   const turns = [-10, 8, -4, 12, 6, -7, 9]
-  const videoStills = ['tenax', 'writepretty', 'loop', 'starjot']
+  const videoStills = ['tenax', 'writepretty', 'loop', 'starjot', 'aekumi']
   const spots = []
   let lastPointer = window.matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse'
   let active = -1
@@ -372,7 +372,16 @@
   }
 
   lantern.addEventListener('click', event => takeFlight(event, lantern.href))
-  aboutNavLink?.addEventListener('click', event => takeFlight(event, aboutNavLink.href))
+  /* Further down the page, About returns to the lantern first so the flight can be seen. */
+  aboutNavLink?.addEventListener('click', event => {
+    if (lantern.getBoundingClientRect().bottom > 0 || !window.NavGlide) return takeFlight(event, aboutNavLink.href)
+    if (flying || reducedMotion.matches || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+
+    event.preventDefault()
+    window.NavGlide.to(0).then(() => {
+      if (!flying) startFlight(aboutNavLink.href)
+    })
+  })
 
   /* Coming back from About: the lantern flies in from the left and settles into its place as the page slides in behind it. */
   let arrival = null
@@ -382,7 +391,15 @@
     if (arrival === 'home') sessionStorage.removeItem('lantern-arrive')
   } catch {}
 
-  if (arrival === 'home' && !reducedMotion.matches) {
+  const landing = ['#work', '#contact'].includes(location.hash) && document.querySelector(location.hash)
+
+  /* Arriving straight at a section, only that section slides in. */
+  if (arrival === 'home' && landing && !reducedMotion.matches) {
+    landing.animate(
+      [{ transform: 'translateX(40vw)', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }],
+      { duration: arriveTime * .85, easing: 'cubic-bezier(.1, .7, .3, 1)', fill: 'backwards' }
+    )
+  } else if (arrival === 'home' && !reducedMotion.matches) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const { flyer, start } = window.LanternFlight.makeFlyer(lantern)
       /* The lantern comes home from the right, the way it left About. */

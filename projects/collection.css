@@ -41,6 +41,7 @@
 }
 
 .collection-head,
+.pieces-filter,
 .pieces {
   width: min(1360px, 100% - 2 * clamp(18px, 3.5vw, 56px));
   margin-inline: auto;

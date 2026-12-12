@@ -401,7 +401,7 @@
   display: flex;
   gap: clamp(10px, 1.1vw, 16px);
   width: 100%;
-  margin-top: clamp(16px, 3vh, 40px);
+  margin-top: clamp(0px, 1vh, 16px);
   padding: 24px max(clamp(18px, 2.4vw, 56px), calc((100% - 1360px) / 2)) 38px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -411,7 +411,90 @@
 }
 
 .pieces::-webkit-scrollbar { display: none; }
-.pieces li { flex: 1 0 160px; scroll-snap-align: start; }
+.pieces li { flex: 0 0 160px; scroll-snap-align: start; }
+.pieces li[hidden] { display: none; }
+
+.pieces-filter { display: flex; margin-top: 20px; }
+
+.filter-track {
+  position: relative;
+  display: flex;
+}
+
+/* A thin gold thread that fades out at both ends. */
+.filter-track::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c3a56f 12%, #c3a56f 88%, transparent);
+}
+
+.filter-slider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: 17px;
+  pointer-events: none;
+  transition: translate 520ms cubic-bezier(.34, 1.3, .5, 1), width 520ms cubic-bezier(.34, 1.3, .5, 1);
+}
+
+/* The lit part of the thread under the chosen filter. */
+.filter-slider::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 10%;
+  left: 10%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+/* The four-point star that travels along the thread. */
+.filter-slider::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - 8.5px);
+  width: 17px;
+  height: 17px;
+  background: linear-gradient(135deg, #efe0b8, #c3a56f 55%, #8f7447);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+
+.filter-track button {
+  position: relative;
+  min-height: 52px;
+  padding: 0 clamp(14px, 1.8vw, 26px) 12px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(19px, 1.7vw, 22px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 260ms, translate 260ms;
+}
+
+/* A small knot on the thread marks each filter. */
+.filter-track button::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: calc(50% - 2.5px);
+  width: 5px;
+  height: 5px;
+  background: #c3a56f;
+  rotate: 45deg;
+}
+
+.filter-track button:hover { color: var(--ink); translate: 0 -2px; }
+.filter-track button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.filter-track button[aria-pressed="true"] { color: var(--ink); }
 
 .pieces-nav { display: flex; gap: 8px; }
 .pieces-nav[hidden] { display: none; }
@@ -441,6 +524,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .filter-slider,
+  .filter-track button,
   .piece,
   .piece-liquid,
   .piece-shape::before,

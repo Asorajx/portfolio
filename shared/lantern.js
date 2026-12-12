@@ -280,8 +280,11 @@ window.LanternFlight = (function () {
   }
 
   /* Back: the lantern flies off to the left and the page streams away behind it. */
-  lantern.addEventListener('click', event => {
+  function leave(event, href) {
+    const box = lantern.getBoundingClientRect()
+
     if (
+      box.bottom < 0 || box.top > window.innerHeight ||
       flying ||
       reducedMotion.matches ||
       event.button !== 0 ||
@@ -320,8 +323,14 @@ window.LanternFlight = (function () {
 
     setTimeout(() => {
       try { sessionStorage.setItem('lantern-arrive', 'home') } catch {}
-      window.location.href = lantern.href
+      window.location.href = href
     }, flightTime)
+  }
+
+  lantern.addEventListener('click', event => leave(event, lantern.href))
+
+  document.querySelectorAll('.nav-links a[href*="index.html#"]').forEach(link => {
+    link.addEventListener('click', event => leave(event, link.href))
   })
 })()
 

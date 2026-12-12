@@ -7,6 +7,8 @@ window.portfolioProjects = [
   {
     // Cabinet
     id: 'mosaic',
+    // Filters
+    groups: ['web', 'security'],
     // Project Switcher
     shortTitle: 'Mosaic',
     // Hero
@@ -46,6 +48,8 @@ window.portfolioProjects = [
   {
     // Cabinet
     id: 'honeypot',
+    // Filters
+    groups: ['security'],
     // Project Switcher
     shortTitle: 'Honeypot',
     // Hero
@@ -79,6 +83,8 @@ window.portfolioProjects = [
   {
     // Cabinet
     id: 'writepretty',
+    // Filters
+    groups: ['web'],
     // Project Switcher
     shortTitle: 'WritePretty',
     // Hero
@@ -115,6 +121,8 @@ window.portfolioProjects = [
   {
     // Cabinet
     id: 'loop',
+    // Filters
+    groups: ['web'],
     // Project Switcher
     shortTitle: 'LOOP',
     // Hero
@@ -151,6 +159,8 @@ window.portfolioProjects = [
   {
     // Cabinet
     id: 'starjot',
+    // Filters
+    groups: ['web'],
     // Project Switcher
     shortTitle: 'Starjot',
     // Hero
@@ -183,6 +193,8 @@ window.portfolioProjects = [
   {
     // Cabinet
     id: 'exceldex',
+    // Filters
+    groups: ['web'],
     // Project Switcher
     shortTitle: 'ExcelDex',
     // Hero
@@ -220,6 +232,8 @@ window.portfolioProjects = [
   {
     // Cabinet
     id: 'tenax',
+    // Filters
+    groups: ['desktop', 'security'],
     // Project Switcher
     shortTitle: 'Tenax',
     // Hero
@@ -249,6 +263,40 @@ window.portfolioProjects = [
     storyTitle: 'Why this project',
     story: 'After studying cybersecurity, I became interested in how security analysis actually works, so I wanted to try building some tools myself. I also wanted something light that I could use to check my own PC every now and then. That led me to build Tenax, a small Windows app that brings a few security checks together and explains what it finds and what to do next.',
   },
+  {
+    // Cabinet
+    id: 'aekumi',
+    // Filters
+    groups: ['desktop'],
+    // Project Switcher
+    shortTitle: 'Aekumi',
+    // Hero
+    title: 'Aekumi',
+    type: 'Desktop Application',
+    featured: true,
+    team: 'solo',
+    summary: 'Desktop app for designing software systems and planning the work.',
+    // Buttons
+    liveDemo: '',
+    github: 'https://github.com/Asorajx/Aekumi',
+    documentation: 'https://github.com/Asorajx/Aekumi/blob/main/docs/P07-aekumi.md',
+    // Project Record
+    date: 'November 2026 - December 2026',
+    focus: 'System design and planning',
+    // Overview
+    description: 'A Windows desktop app that brings class, architecture, use case, sequence and wireframe diagrams together with a Scrumban board on one shared model. Each element is defined once and stays in step on every diagram that shows it, and tasks link to the elements they build. Each project is stored in a single file on the computer.',
+    tech: {
+      frontend: ['React', 'TypeScript', 'React Flow'],
+      backend: ['Electron', 'SQLite'],
+      tools: ['Vite', 'Vitest', 'Playwright', 'electron-builder', 'GitHub Actions CI/CD'],
+    },
+    // Demo
+    hasDemo: true,
+    videoDemo: 'assets/previews/Aekumi-Demo.mp4',
+    // Story
+    storyTitle: 'Why this project',
+    story: 'I was studying software development at the time, and planning and design were a big part of how I wanted to work on projects. To make that workflow smoother, I built Aekumi, one place to draw the diagrams and keep track of the tasks, to use for my own future projects.',
+  },
 ]
 
 
@@ -265,6 +313,7 @@ window.projectTones = {
   starjot: '#3a4fc0',
   exceldex: '#2a7048',
   tenax: '#1c2733',
+  aekumi: '#4a362c',
 }
 
 
